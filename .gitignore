@@ -8,8 +8,9 @@ __pycache__/
 # A Bronze oficial fica no HDFS (volumes do Docker) e é 100% reproduzível por hdfs/ingestao_bronze.py.
 data/
 
-# Logs volumosos de execução
+# Logs volumosos de execução (o da Silver é pequeno e documenta os tempos da construção)
 logs/*_stdout.txt
+!logs/silver_stdout.txt
 
 # Credenciais: nunca versionar
 .env

@@ -36,7 +36,7 @@ ANOS = list(range(2010, 2024))           # Parte 2: 2010 a 2023 (SIM + SINASC, d
 ANOS_PARTE1 = list(range(2018, 2024))    # recorte da Parte 1, usado nas validações
 
 PERIODOS = {
-    "Pré-pandemia": range(2018, 2020),   # 2018-2019
+    "Pré-pandemia": range(2010, 2020),   # Parte 2: 2010-2019 (na Parte 1 era 2018-2019)
     "Pandemia": range(2020, 2023),       # 2020-2022
     "Pós-período crítico": range(2023, 2024),  # 2023
 }

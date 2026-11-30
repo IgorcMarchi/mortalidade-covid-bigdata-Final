@@ -1,0 +1,168 @@
+FSCK started by root (auth:SIMPLE) from /172.19.0.7 for path /datalake/silver at Mon Nov 30 05:46:07 BRT 2026
+
+/datalake/silver <dir>
+/datalake/silver/municipios <dir>
+/datalake/silver/municipios/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/silver/municipios/part-00000-86fab2ba-3491-4b3b-94b7-4484fab0d2e9-c000.zstd.parquet 145683 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743791_2967 len=145683 Live_repl=2
+
+/datalake/silver/nascimentos <dir>
+/datalake/silver/nascimentos/ano=2010 <dir>
+/datalake/silver/nascimentos/ano=2010/part-00006-b1b0c51f-2ca5-4edc-813f-a8cefb75fa3a.c000.zstd.parquet 53286184 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743814_2990 len=53286184 Live_repl=2
+
+/datalake/silver/nascimentos/ano=2011 <dir>
+/datalake/silver/nascimentos/ano=2011/part-00004-b1b0c51f-2ca5-4edc-813f-a8cefb75fa3a.c000.zstd.parquet 56311710 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743810_2986 len=56311710 Live_repl=2
+
+/datalake/silver/nascimentos/ano=2012 <dir>
+/datalake/silver/nascimentos/ano=2012/part-00007-b1b0c51f-2ca5-4edc-813f-a8cefb75fa3a.c000.zstd.parquet 56927236 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743817_2993 len=56927236 Live_repl=2
+
+/datalake/silver/nascimentos/ano=2013 <dir>
+/datalake/silver/nascimentos/ano=2013/part-00003-b1b0c51f-2ca5-4edc-813f-a8cefb75fa3a.c000.zstd.parquet 56751544 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743811_2987 len=56751544 Live_repl=2
+
+/datalake/silver/nascimentos/ano=2014 <dir>
+/datalake/silver/nascimentos/ano=2014/part-00011-b1b0c51f-2ca5-4edc-813f-a8cefb75fa3a.c000.zstd.parquet 57796328 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743818_2994 len=57796328 Live_repl=2
+
+/datalake/silver/nascimentos/ano=2015 <dir>
+/datalake/silver/nascimentos/ano=2015/part-00000-b1b0c51f-2ca5-4edc-813f-a8cefb75fa3a.c000.zstd.parquet 58275003 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743812_2988 len=58275003 Live_repl=2
+
+/datalake/silver/nascimentos/ano=2016 <dir>
+/datalake/silver/nascimentos/ano=2016/part-00012-b1b0c51f-2ca5-4edc-813f-a8cefb75fa3a.c000.zstd.parquet 55409220 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743819_2995 len=55409220 Live_repl=2
+
+/datalake/silver/nascimentos/ano=2017 <dir>
+/datalake/silver/nascimentos/ano=2017/part-00012-b1b0c51f-2ca5-4edc-813f-a8cefb75fa3a.c000.zstd.parquet 56753841 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743820_2996 len=56753841 Live_repl=2
+
+/datalake/silver/nascimentos/ano=2018 <dir>
+/datalake/silver/nascimentos/ano=2018/part-00009-b1b0c51f-2ca5-4edc-813f-a8cefb75fa3a.c000.zstd.parquet 57032696 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743815_2991 len=57032696 Live_repl=2
+
+/datalake/silver/nascimentos/ano=2019 <dir>
+/datalake/silver/nascimentos/ano=2019/part-00005-b1b0c51f-2ca5-4edc-813f-a8cefb75fa3a.c000.zstd.parquet 55035067 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743809_2985 len=55035067 Live_repl=2
+
+/datalake/silver/nascimentos/ano=2020 <dir>
+/datalake/silver/nascimentos/ano=2020/part-00008-b1b0c51f-2ca5-4edc-813f-a8cefb75fa3a.c000.zstd.parquet 52908469 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743816_2992 len=52908469 Live_repl=2
+
+/datalake/silver/nascimentos/ano=2021 <dir>
+/datalake/silver/nascimentos/ano=2021/part-00002-b1b0c51f-2ca5-4edc-813f-a8cefb75fa3a.c000.zstd.parquet 51873366 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743808_2984 len=51873366 Live_repl=2
+
+/datalake/silver/nascimentos/ano=2022 <dir>
+/datalake/silver/nascimentos/ano=2022/part-00010-b1b0c51f-2ca5-4edc-813f-a8cefb75fa3a.c000.zstd.parquet 49521654 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743813_2989 len=49521654 Live_repl=2
+
+/datalake/silver/nascimentos/ano=2023 <dir>
+/datalake/silver/nascimentos/ano=2023/part-00001-b1b0c51f-2ca5-4edc-813f-a8cefb75fa3a.c000.zstd.parquet 48967516 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743807_2983 len=48967516 Live_repl=2
+
+/datalake/silver/obitos <dir>
+/datalake/silver/obitos/ano=2010 <dir>
+/datalake/silver/obitos/ano=2010/part-00006-ac56554c-a989-4028-b9d2-af7bc955014e.c000.zstd.parquet 37689820 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743800_2976 len=37689820 Live_repl=2
+
+/datalake/silver/obitos/ano=2011 <dir>
+/datalake/silver/obitos/ano=2011/part-00004-ac56554c-a989-4028-b9d2-af7bc955014e.c000.zstd.parquet 38875864 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743793_2969 len=38875864 Live_repl=2
+
+/datalake/silver/obitos/ano=2012 <dir>
+/datalake/silver/obitos/ano=2012/part-00007-ac56554c-a989-4028-b9d2-af7bc955014e.c000.zstd.parquet 39687934 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743799_2975 len=39687934 Live_repl=2
+
+/datalake/silver/obitos/ano=2013 <dir>
+/datalake/silver/obitos/ano=2013/part-00003-ac56554c-a989-4028-b9d2-af7bc955014e.c000.zstd.parquet 40783063 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743795_2971 len=40783063 Live_repl=2
+
+/datalake/silver/obitos/ano=2014 <dir>
+/datalake/silver/obitos/ano=2014/part-00011-ac56554c-a989-4028-b9d2-af7bc955014e.c000.zstd.parquet 41420145 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743803_2979 len=41420145 Live_repl=2
+
+/datalake/silver/obitos/ano=2015 <dir>
+/datalake/silver/obitos/ano=2015/part-00000-ac56554c-a989-4028-b9d2-af7bc955014e.c000.zstd.parquet 42561573 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743794_2970 len=42561573 Live_repl=2
+
+/datalake/silver/obitos/ano=2016 <dir>
+/datalake/silver/obitos/ano=2016/part-00012-ac56554c-a989-4028-b9d2-af7bc955014e.c000.zstd.parquet 43908926 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743805_2981 len=43908926 Live_repl=2
+
+/datalake/silver/obitos/ano=2017 <dir>
+/datalake/silver/obitos/ano=2017/part-00012-ac56554c-a989-4028-b9d2-af7bc955014e.c000.zstd.parquet 44101638 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743806_2982 len=44101638 Live_repl=2
+
+/datalake/silver/obitos/ano=2018 <dir>
+/datalake/silver/obitos/ano=2018/part-00009-ac56554c-a989-4028-b9d2-af7bc955014e.c000.zstd.parquet 44313011 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743802_2978 len=44313011 Live_repl=2
+
+/datalake/silver/obitos/ano=2019 <dir>
+/datalake/silver/obitos/ano=2019/part-00005-ac56554c-a989-4028-b9d2-af7bc955014e.c000.zstd.parquet 45521454 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743797_2973 len=45521454 Live_repl=2
+
+/datalake/silver/obitos/ano=2020 <dir>
+/datalake/silver/obitos/ano=2020/part-00008-ac56554c-a989-4028-b9d2-af7bc955014e.c000.zstd.parquet 52540884 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743801_2977 len=52540884 Live_repl=2
+
+/datalake/silver/obitos/ano=2021 <dir>
+/datalake/silver/obitos/ano=2021/part-00002-ac56554c-a989-4028-b9d2-af7bc955014e.c000.zstd.parquet 61333823 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743798_2974 len=61333823 Live_repl=2
+
+/datalake/silver/obitos/ano=2022 <dir>
+/datalake/silver/obitos/ano=2022/part-00010-ac56554c-a989-4028-b9d2-af7bc955014e.c000.zstd.parquet 52618574 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743804_2980 len=52618574 Live_repl=2
+
+/datalake/silver/obitos/ano=2023 <dir>
+/datalake/silver/obitos/ano=2023/part-00001-ac56554c-a989-4028-b9d2-af7bc955014e.c000.zstd.parquet 49847349 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743796_2972 len=49847349 Live_repl=2
+
+/datalake/silver/populacao <dir>
+/datalake/silver/populacao/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/silver/populacao/part-00000-fd6890d3-efb8-4c55-b281-f3dac706a2c2-c000.zstd.parquet 67579 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743792_2968 len=67579 Live_repl=2
+
+
+Status: HEALTHY
+ Number of data-nodes:	2
+ Number of racks:		1
+ Total dirs:			33
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	1402267154 B
+ Total files:	32
+ Total blocks (validated):	30 (avg. block size 46742238 B)
+ Minimally replicated blocks:	30 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	2
+ Average block replication:	2.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Mon Nov 30 05:46:07 BRT 2026 in 94 milliseconds
+
+
+The filesystem under path '/datalake/silver' is HEALTHY

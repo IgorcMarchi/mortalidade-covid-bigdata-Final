@@ -1,0 +1,55 @@
+Deleted /tmp/silver_teste
+[municipios 01] Municípios: afetados=7
+[populacao 02] População (denominador): afetados=None
+[obitos 03] Leitura: afetados=18878605 | 2018-2023: 9065869
+[obitos 04] Óbitos fetais: afetados=0 | 2018-2023: 0
+[obitos 05] Duplicatas exatas: afetados=0 | 2018-2023: 0
+[obitos 06] Data do óbito: afetados=0 | 2018-2023: 0
+[obitos 07] Ano do óbito x ano do arquivo: afetados=0 | 2018-2023: 0
+[obitos 08] Data de nascimento: afetados=4 | 2018-2023: 2
+[obitos 09] Idade: afetados=42860 | 2018-2023: 14105
+[obitos 10] Idade (recuperada pelas datas): afetados=48 | 2018-2023: 0
+[obitos 11] Idade implausível: afetados=299 | 2018-2023: 230
+[obitos 12] Faixa etária: afetados=None
+[obitos 13] Sexo: afetados=8405 | 2018-2023: 3668
+[obitos 14] Raça/cor e demais categóricas: afetados=692054 | 2018-2023: 206579
+[obitos 15] Escolaridade em anos de estudo (novo na Parte 2): afetados=4023701 | 2018-2023: 683284
+[obitos 16] UF de residência: afetados=0 | 2018-2023: 0
+[obitos 17] UF de residência (divergências): afetados=0 | 2018-2023: 0
+[obitos 18] Causa básica (CID-10): afetados=0 | 2018-2023: 0
+[obitos 19] COVID-19: afetados=713205 | 2018-2023: 713205
+[obitos 20] COVID-19 (anos anteriores): afetados=2 | 2018-2023: 0
+[obitos 21] Período (novo na Parte 2): afetados=None
+[obitos 22] Duplicatas de conteúdo: afetados=564 | 2018-2023: 256
+[obitos 23] Possíveis duplicatas (chave parcial): afetados=2671 | 2018-2023: 1117
+[obitos 24] Causa básica sem descrição: afetados=0 | 2018-2023: 0
+[obitos 25] Município de residência (novo na Parte 2): afetados=0 | 2018-2023: 0
+[obitos 26] Gravação silver: afetados=None | 2018-2023: 9065869
+[nascimentos 27] Leitura: afetados=39663928 | 2018-2023: 16300822
+[nascimentos 28] Duplicatas exatas: afetados=0 | 2018-2023: 0
+[nascimentos 29] Data de nascimento: afetados=0 | 2018-2023: 0
+[nascimentos 30] Ano do nascimento x ano do arquivo: afetados=0 | 2018-2023: 0
+[nascimentos 31] Sexo: afetados=6720 | 2018-2023: 2573
+[nascimentos 32] Raça/cor: afetados=1365900 | 2018-2023: 407225
+[nascimentos 33] Idade da mãe: afetados=1003 | 2018-2023: 334
+[nascimentos 34] Idade da mãe implausível: afetados=697 | 2018-2023: 307
+[nascimentos 35] Peso ao nascer: afetados=20571 | 2018-2023: 3556
+[nascimentos 36] Peso implausível: afetados=10638 | 2018-2023: 4848
+[nascimentos 37] Gestação: afetados=839720 | 2018-2023: 189893
+[nascimentos 38] Tipo de parto: afetados=45231 | 2018-2023: 9651
+[nascimentos 39] Consultas de pré-natal: afetados=264564 | 2018-2023: 78723
+[nascimentos 40] Local de nascimento: afetados=2121 | 2018-2023: 670
+[nascimentos 41] Tipo de gravidez: afetados=54614 | 2018-2023: 14618
+[nascimentos 42] Anomalia congênita: afetados=932621 | 2018-2023: 288633
+[nascimentos 43] Escolaridade da mãe: afetados=569760 | 2018-2023: 176311
+[nascimentos 44] Estado civil da mãe: afetados=437888 | 2018-2023: 156408
+[nascimentos 45] Apgar: afetados=914642 | 2018-2023: 242465
+[nascimentos 46] UF de residência: afetados=0 | 2018-2023: 0
+[nascimentos 47] Duplicatas de conteúdo: afetados=1856 | 2018-2023: 582
+[nascimentos 48] Município de residência: afetados=6 | 2018-2023: 0
+[nascimentos 49] Gravação silver: afetados=None | 2018-2023: 16300822
+Tempos (s): {'apoio': 10.8, 'obitos': 369.6, 'nascimentos': 1681.5}
+
+real	34m39.402s
+user	8m10.003s
+sys	0m53.342s
