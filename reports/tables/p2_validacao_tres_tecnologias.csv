@@ -1,0 +1,11 @@
+consulta,pergunta,fonte,linhas,Supabase: igual ao Spark,Supabase: maior diferença,MongoDB Atlas: igual ao Spark,MongoDB Atlas: maior diferença
+C1,"Excesso de mortalidade no Brasil por ano, com intervalo de 95% (linha ",agregadas,14,sim,0.0,sim,0.0
+C2,Ranking dos anos pelo total de óbitos e variação em relação ao ano ant,fato (recorte),14,sim,0.0,sim,0.0
+C3,Participação da COVID-19 no total de óbitos (causa básica e menção na ,fato (recorte),4,sim,0.0,sim,0.0
+C4,"UFs e regiões com os maiores P-scores na pandemia (2020-2022), com ran",agregadas,27,sim,0.0,sim,0.0
+C5,Excesso de mortalidade por faixa etária na pandemia (2020-2022),agregadas,6,sim,0.0,sim,0.0
+C6,Em 2023 a mortalidade voltou ao nível esperado? P-score com intervalo ,agregadas,6,sim,0.0,sim,0.0
+C7,Série mensal de 2010 a 2023: média móvel de 12 meses e os meses de pic,fato (recorte),168,sim,0.0,sim,1.0
+C8,Mortalidade materna e infantil por região e ano (SIM cruzado com o SIN,agregadas,70,sim,0.0,sim,0.0
+C9,A pandemia mudou o local do óbito e o óbito fora do município de resid,fato (recorte),21,sim,0.0,sim,0.0
+C10,COVID-19 por raça/cor e escolaridade (2020-2022): participação e idade,fato (recorte),12,sim,0.0,sim,0.0

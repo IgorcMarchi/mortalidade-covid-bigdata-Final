@@ -1,0 +1,15 @@
+etapa,colecao,documentos,segundos,executado_em
+limpeza,todas,,0.45,2026-11-30T10:34:41
+dimensões,dim_tempo,5114,7.13,2026-11-30T10:34:48
+dimensões,dim_local,5660,5.18,2026-11-30T10:34:54
+dimensões,dim_causa,8048,6.11,2026-11-30T10:35:00
+dimensões,dim_perfil,7893,3.88,2026-11-30T10:35:04
+dimensões,dim_ocorrencia,297,0.46,2026-11-30T10:35:04
+óbitos (montagem),obitos,441256,3.71,2026-11-30T10:35:08
+óbitos (envio),obitos,441256,305.67,2026-11-30T10:40:13
+agregadas,agg_populacao,14364,11.22,2026-11-30T10:40:25
+agregadas,agg_mensal_uf,70691,47.46,2026-11-30T10:41:12
+agregadas,agg_excesso,49848,36.64,2026-11-30T10:41:49
+agregadas,agg_taxa_padronizada,462,1.13,2026-11-30T10:41:50
+agregadas,agg_nascimentos_uf_ano,378,0.98,2026-11-30T10:41:51
+índices,obitos e agregadas,,14.23,2026-11-30T10:42:05

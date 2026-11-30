@@ -1,0 +1,18 @@
+etapa,tabela,linhas,segundos,executado_em
+esquema,dw (DDL),,0.8,2026-11-30T10:32:44
+dimensões,dim_tempo,5114,3.2,2026-11-30T10:32:47
+dimensões,dim_local,5660,1.49,2026-11-30T10:32:48
+dimensões,dim_causa,8048,1.26,2026-11-30T10:32:50
+dimensões,dim_perfil,7893,1.01,2026-11-30T10:32:51
+dimensões,dim_ocorrencia,297,0.98,2026-11-30T10:32:52
+fato (leitura HDFS),fato_obito,441256,0.23,2026-11-30T10:32:52
+fato,fato_obito,441256,33.8,2026-11-30T10:33:26
+agregadas,agg_populacao,14364,1.26,2026-11-30T10:33:27
+agregadas,agg_mensal_uf,70691,2.3,2026-11-30T10:33:29
+agregadas,agg_excesso,49848,2.4,2026-11-30T10:33:32
+agregadas,agg_taxa_padronizada,462,1.02,2026-11-30T10:33:33
+agregadas,agg_nascimentos_uf_ano,378,1.0,2026-11-30T10:33:34
+índices,"fato, dimensões e agregadas",,3.91,2026-11-30T10:33:38
+analyze,dw,,2.17,2026-11-30T10:33:40
+visões materializadas,mv_*,,2.53,2026-11-30T10:33:42
+usuário de leitura,painel_leitura,,0.77,2026-11-30T10:33:43

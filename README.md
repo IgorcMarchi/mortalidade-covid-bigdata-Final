@@ -6,7 +6,7 @@ Nesta parte, a base é ampliada e levada para um cluster Hadoop (HDFS + YARN) co
 
 **Pergunta central:** para esta base e estas consultas, quando vale a pena usar processamento distribuído, e qual modelo de armazenamento, relacional ou de documentos, serve melhor ao consumo analítico?
 
-> **Situação atual:** Etapas 1 (ambiente e ingestão na Bronze), 2 (processamento com Spark e camada Silver) e 3 (data warehouse na camada Gold) concluídas. As próximas são Supabase e MongoDB Atlas, testes de desempenho, visualizações e painel, e o relatório.
+> **Situação atual:** Etapas 1 (ambiente e ingestão na Bronze), 2 (processamento com Spark e camada Silver), 3 (data warehouse na camada Gold) e 4 (Supabase e MongoDB Atlas) concluídas. As próximas são os testes de desempenho, as visualizações e o painel, e o relatório.
 
 ## Base de dados
 
@@ -40,12 +40,23 @@ Total na Bronze: **58.542.533 linhas** (o enunciado exige no mínimo 50 milhões
 │   ├── dicionario_gold.md       # dicionário da Gold (também em .csv), gerado pelo job
 │   ├── catalogo.sql             # registro da Gold no Hive Metastore, gerado pelo job
 │   └── consultas.sql            # as 10 consultas analíticas em Spark SQL
-├── src/                     # módulos reaproveitados da Parte 1 (configuração, coleta do FTP, leitor de DBF, IBGE, estilo dos gráficos)
+├── supabase/
+│   ├── schema.sql           # DDL do esquema estrela no esquema dw (tabelas e índices)
+│   ├── visoes.sql           # visões materializadas equivalentes às agregadas da Gold
+│   ├── acesso.sql           # usuário somente leitura do painel
+│   ├── carga.py             # carga via COPY (dimensões, fato do recorte, agregadas)
+│   └── consultas.sql        # as 10 consultas portadas para o PostgreSQL
+├── mongodb/
+│   ├── carga.py             # modelo de documentos, carga com insert_many, validador e índices
+│   └── pipelines.py         # as 10 consultas como pipelines de agregação
+├── src/                     # módulos da Parte 1 (configuração, coleta, DBF, IBGE, gráficos), servico.py (recorte e conexões)
+│                            # e consultas.py (as 10 consultas nas três tecnologias e a comparação dos resultados)
 ├── referencias_parte1/      # tabelas da Parte 1 usadas nas validações (contagens, log de limpeza, excesso e taxas)
 ├── notebooks/
 │   ├── 01_ingestao.ipynb    # Etapa 1: ambiente, ingestão, volume, fsck e contas em nuvem
 │   ├── 02_silver.ipynb      # Etapa 2: schema explícito x inferência, Silver, validação, joins, partição, explain
-│   └── 03_gold.ipynb        # Etapa 3: esquema estrela, chaves, medidas, catálogo, agregadas e as 10 consultas
+│   ├── 03_gold.ipynb        # Etapa 3: esquema estrela, chaves, medidas, catálogo, agregadas e as 10 consultas
+│   └── 04_supabase_mongodb.ipynb  # Etapa 4: recorte, Supabase, MongoDB Atlas, validação e comparação dos modelos
 ├── reports/                 # gráficos (figures/) e tabelas (tables/) gerados pelos notebooks
 ├── logs/                    # logs de ingestão e log de decisões da Silver (silver_log.csv)
 └── .env.example             # modelo das credenciais do Supabase e do MongoDB Atlas (sem credenciais reais)
@@ -75,10 +86,15 @@ docker compose exec jupyter spark-submit spark/silver.py
 # 4. Gold no HDFS e no Hive Metastore (cerca de 90 segundos; "spark/gold.py catalogo" só refaz o catálogo e o dicionário)
 docker compose exec jupyter spark-submit spark/gold.py
 
-# 5. Notebooks: abrir http://localhost:8888 ou executar pela linha de comando
+# 5. Camada de serviço (precisa do .env preenchido): Supabase em cerca de 1 minuto, MongoDB Atlas em cerca de 8
+docker compose exec jupyter python supabase/carga.py
+docker compose exec jupyter python mongodb/carga.py
+
+# 6. Notebooks: abrir http://localhost:8888 ou executar pela linha de comando
 docker compose exec jupyter jupyter nbconvert --to notebook --execute --inplace notebooks/01_ingestao.ipynb
 docker compose exec jupyter jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 notebooks/02_silver.ipynb
 docker compose exec jupyter jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 notebooks/03_gold.ipynb
+docker compose exec jupyter jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 notebooks/04_supabase_mongodb.ipynb
 
 # Parar (os dados do HDFS ficam nos volumes do Docker) ou apagar tudo, inclusive o HDFS
 docker compose stop
@@ -87,7 +103,7 @@ docker compose down -v
 
 Os notebooks 02 e 03 reaproveitam a Silver e a Gold se elas já existirem no HDFS (para reconstruir dentro deles, defina `RECONSTRUIR_SILVER=1` ou `RECONSTRUIR_GOLD=1`). O catálogo da Gold usa o Hive Metastore embutido do Spark (Derby), guardado no volume `metastore` do contêiner `jupyter`; o Derby aceita uma sessão por vez, então feche o notebook 03 antes de rodar `spark/gold.py` pela linha de comando.
 
-As credenciais do Supabase e do MongoDB Atlas ficam em `.env` (copie de `.env.example`). O arquivo é lido pelo contêiner `jupyter` e não vai para o Git.
+As credenciais do Supabase e do MongoDB Atlas ficam em `.env` (copie de `.env.example`). O arquivo é lido pelo contêiner `jupyter` e não vai para o Git. A carga do Supabase cria o usuário somente leitura e grava a URL dele no `.env`. O notebook 04 reaproveita os dados já carregados (para recarregar dentro dele, defina `RECARREGAR_SUPABASE=1` ou `RECARREGAR_MONGODB=1`).
 
 | Interface | Endereço |
 |---|---|
@@ -144,3 +160,18 @@ Processo de negócio: o registro de óbitos no SIM. Grão da fato: **um óbito n
 - **Medidas:** aditivas na fato (`qtd_obitos`, `obito_covid`, `covid_mencionada`), não aditiva (`idade_anos`) e semiaditiva (população). As agregadas guardam numerador e denominador, para que as taxas sejam recalculadas em qualquer recorte.
 - **Excesso de mortalidade:** linha de base principal com as taxas de 2015 a 2019 por UF, sexo e faixa etária, corrigidas pela tendência de queda das taxas estimada em 2010 a 2019. Com a linha de base 2018 a 2019, a Gold reproduz exatamente as tabelas da Parte 1.
 - **10 consultas analíticas** em [warehouse/consultas.sql](warehouse/consultas.sql): as 6 perguntas da Parte 1 e 4 novas (ondas mensais, mortalidade materna com o SINASC, local do óbito, desigualdade por raça/cor e escolaridade).
+
+## Camada de serviço: Supabase e MongoDB Atlas (Etapa 4)
+
+Os planos gratuitos não comportam a fato inteira (meta de cerca de 400 MB por serviço). Os dois bancos recebem as **dimensões e as agregadas completas** e o **mesmo recorte da fato: os óbitos de residentes no Amazonas e em Sergipe, de 2010 a 2023** (441.256 linhas, 2,3% da fato). São a UF de maior e a de menor excesso de mortalidade na pandemia, com a série completa e números reais. O limite que define o tamanho do recorte é o do Atlas: cada documento tem cerca de 770 bytes.
+
+| | Supabase (PostgreSQL 17) | MongoDB Atlas (M0, MongoDB 8.0) |
+|---|---|---|
+| Região | us-west-2 (São Paulo indisponível) | sa-east-1 (São Paulo) |
+| Modelo | esquema estrela no esquema `dw`: chaves primárias e estrangeiras, 13 índices, 4 visões materializadas | coleção `obitos` com as dimensões embutidas; dimensões referenciadas; coleções de agregados; validador `$jsonSchema` |
+| Carga | COPY com psycopg: 60 s | `insert_many` em lotes de 10 mil: 444 s |
+| Tamanho | 110 MB de 500 MB | 378 MB de 512 MB (dados e índices) |
+| Acesso do painel | usuário `painel_leitura`, só SELECT e transações somente leitura | usuário `painel`, `readAnyDatabase` |
+| Consultas | as 10 em `supabase/consultas.sql`, com `EXPLAIN ANALYZE` | as 10 em `mongodb/pipelines.py`, com `explain()` |
+
+As 10 consultas dão **os mesmos números** no Spark SQL (com o mesmo recorte), no Supabase e no MongoDB Atlas (`reports/tables/p2_validacao_tres_tecnologias.csv`). A comparação dos três modelos está em `reports/tables/p2_comparacao_modelos.csv` e na seção 5 do notebook 04.
