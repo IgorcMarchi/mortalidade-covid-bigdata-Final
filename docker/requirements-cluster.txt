@@ -1,0 +1,21 @@
+# Dependências Python da imagem do cluster (driver, executores e Jupyter)
+pyspark==3.5.9
+pandas==2.2.3
+numpy==1.26.4
+pyarrow==18.1.0
+polars==1.12.0
+duckdb==1.1.3
+datasus-dbc==0.1.3
+requests==2.32.3
+openpyxl==3.1.5
+psutil==6.1.0
+psycopg[binary]==3.2.3
+pymongo==4.10.1
+python-dotenv==1.0.1
+matplotlib==3.9.2
+seaborn==0.13.2
+plotly==5.24.1
+geopandas==1.0.1
+jupyterlab==4.2.5
+ipykernel==6.29.5
+nbconvert==7.16.4

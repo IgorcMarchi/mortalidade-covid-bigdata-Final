@@ -1,0 +1,118 @@
+# Cluster Hadoop (HDFS + YARN) + Spark para a Parte 2.
+#
+#   namenode         HDFS NameNode (metadados)                  http://localhost:9870
+#   resourcemanager  YARN ResourceManager                       http://localhost:8088
+#   worker1, worker2 DataNode + NodeManager (dados e execução)
+#   historyserver    Spark History Server                       http://localhost:18080
+#   jupyter          driver do Spark (modo cliente) + JupyterLab http://localhost:8888  (Spark UI: 4040)
+#
+# Subir:   docker compose up -d --build
+# Parar:   docker compose stop        (os dados do HDFS ficam nos volumes)
+# Apagar:  docker compose down -v     (apaga também o HDFS)
+#
+# As portas ficam presas a 127.0.0.1: só este computador acessa as interfaces.
+
+name: mortalidade-bigdata
+
+x-imagem: &imagem
+  image: mortalidade-bigdata:1.0
+  build:
+    context: ./docker
+    dockerfile: Dockerfile
+  restart: unless-stopped
+
+services:
+  namenode:
+    <<: *imagem
+    hostname: namenode
+    command: ["namenode"]
+    environment:
+      HDFS_NAMENODE_OPTS: "-Xmx512m"
+    ports:
+      - "127.0.0.1:9870:9870"
+    volumes:
+      - namenode:/hadoop/dfs/name
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:9870/"]
+      interval: 10s
+      retries: 30
+
+  resourcemanager:
+    <<: *imagem
+    hostname: resourcemanager
+    command: ["resourcemanager"]
+    environment:
+      YARN_RESOURCEMANAGER_OPTS: "-Xmx512m"
+    ports:
+      - "127.0.0.1:8088:8088"
+    depends_on:
+      namenode:
+        condition: service_healthy
+
+  worker1:
+    <<: *imagem
+    hostname: worker1
+    command: ["worker"]
+    environment:
+      HDFS_DATANODE_OPTS: "-Xmx384m"
+      YARN_NODEMANAGER_OPTS: "-Xmx384m"
+    ports:
+      - "127.0.0.1:9864:9864"
+      - "127.0.0.1:8042:8042"
+    volumes:
+      - worker1:/hadoop/dfs/data
+    depends_on:
+      namenode:
+        condition: service_healthy
+
+  worker2:
+    <<: *imagem
+    hostname: worker2
+    command: ["worker"]
+    environment:
+      HDFS_DATANODE_OPTS: "-Xmx384m"
+      YARN_NODEMANAGER_OPTS: "-Xmx384m"
+    ports:
+      - "127.0.0.1:9865:9864"
+      - "127.0.0.1:8043:8042"
+    volumes:
+      - worker2:/hadoop/dfs/data
+    depends_on:
+      namenode:
+        condition: service_healthy
+
+  historyserver:
+    <<: *imagem
+    hostname: historyserver
+    command: ["historyserver"]
+    environment:
+      SPARK_DAEMON_MEMORY: "256m"
+    ports:
+      - "127.0.0.1:18080:18080"
+    depends_on:
+      namenode:
+        condition: service_healthy
+
+  jupyter:
+    <<: *imagem
+    hostname: jupyter
+    command: ["jupyter"]
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "127.0.0.1:8888:8888"
+      - "127.0.0.1:4040:4040"
+      - "127.0.0.1:4041:4041"
+    volumes:
+      - .:/projeto
+    depends_on:
+      namenode:
+        condition: service_healthy
+      resourcemanager:
+        condition: service_started
+
+volumes:
+  namenode:
+  worker1:
+  worker2:

@@ -1,0 +1,17 @@
+# Ambiente
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Dados locais: cache de download do DATASUS e do IBGE (cerca de 3 GB).
+# A Bronze oficial fica no HDFS (volumes do Docker) e é 100% reproduzível por hdfs/ingestao_bronze.py.
+data/
+
+# Logs volumosos de execução
+logs/*_stdout.txt
+
+# Credenciais: nunca versionar
+.env
+.streamlit/secrets.toml
+app/.streamlit/secrets.toml
