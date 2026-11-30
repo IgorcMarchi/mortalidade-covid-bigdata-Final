@@ -33,12 +33,31 @@ def sh(cmd: str, mostrar: bool = True, checar: bool = True) -> str:
     return saida
 
 
+# Catálogo da Gold: Hive Metastore embutido do Spark (Derby) no volume /metastore do contêiner jupyter.
+# O Derby embutido aceita uma sessão por vez: feche a sessão do notebook antes de rodar spark-submit.
+BANCO_DW = "dw_mortalidade"
+METASTORE = "/metastore"
+CONF_CATALOGO = {
+    "spark.sql.catalogImplementation": "hive",
+    "spark.hadoop.javax.jdo.option.ConnectionURL":
+        f"jdbc:derby:;databaseName={METASTORE}/metastore_db;create=true",
+    "spark.sql.warehouse.dir": f"{HDFS}/datalake/gold",
+    "spark.driver.extraJavaOptions": f"-Dderby.system.home={METASTORE}",
+}
+
+
 def iniciar_spark(app: str, executores: int | None = None, nucleos: int | None = None,
-                  memoria: str | None = None, **conf):
-    """Abre (ou reaproveita) uma SparkSession no YARN. Os padrões vêm de docker/spark-defaults.conf."""
+                  memoria: str | None = None, catalogo: bool = False, **conf):
+    """Abre (ou reaproveita) uma SparkSession no YARN. Os padrões vêm de docker/spark-defaults.conf.
+
+    catalogo=True liga o Hive Metastore (tabelas da Gold registradas no banco dw_mortalidade).
+    """
     from pyspark.sql import SparkSession
 
     b = SparkSession.builder.appName(app)
+    if catalogo:
+        for chave, valor in CONF_CATALOGO.items():
+            b = b.config(chave, valor)
     if executores is not None:
         b = b.config("spark.executor.instances", str(executores))
     if nucleos is not None:
@@ -49,6 +68,11 @@ def iniciar_spark(app: str, executores: int | None = None, nucleos: int | None =
         b = b.config(chave.replace("__", "."), str(valor))
     spark = b.getOrCreate()
     spark.sparkContext.setLogLevel("WARN")
+    if catalogo:
+        # No spark-submit a JVM do driver já existe antes desta função, e a opção -D acima não vale; o Derby só
+        # é carregado no primeiro acesso ao catálogo, então definir a propriedade aqui ainda leva o derby.log
+        # para o volume do metastore (e não para a pasta do projeto).
+        spark._jvm.java.lang.System.setProperty("derby.system.home", METASTORE)
     return spark
 
 

@@ -1,0 +1,11 @@
+consulta,pergunta,origem,linhas,tempo_s
+C1,"Excesso de mortalidade no Brasil por ano, com intervalo de 95% (linha de base 2015-2019 com tendência)","Parte 1, pergunta 1",14,0.37
+C2,Ranking dos anos pelo total de óbitos e variação em relação ao ano anterior,"Parte 1, pergunta 2",14,0.77
+C3,Participação da COVID-19 no total de óbitos (causa básica e menção na declaração),"Parte 1, pergunta 3",4,0.72
+C4,"UFs e regiões com os maiores P-scores na pandemia (2020-2022), com ranking nacional e regional","Parte 1, pergunta 4",27,0.37
+C5,Excesso de mortalidade por faixa etária na pandemia (2020-2022),"Parte 1, pergunta 5",6,0.23
+C6,Em 2023 a mortalidade voltou ao nível esperado? P-score com intervalo e taxa padronizada contra 2019,"Parte 1, pergunta 6",6,0.56
+C7,Série mensal de 2010 a 2023: média móvel de 12 meses e os meses de pico (as ondas),nova,168,0.64
+C8,Mortalidade materna e infantil por região e ano (SIM cruzado com o SINASC),nova,70,0.28
+C9,A pandemia mudou o local do óbito e o óbito fora do município de residência?,nova,21,1.28
+C10,COVID-19 por raça/cor e escolaridade (2020-2022): participação e idade média ao morrer,nova,12,1.32

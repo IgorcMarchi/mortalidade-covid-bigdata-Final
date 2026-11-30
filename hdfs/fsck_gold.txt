@@ -1,0 +1,160 @@
+FSCK started by root (auth:SIMPLE) from /172.19.0.7 for path /datalake/gold at Mon Nov 30 09:59:19 BRT 2026
+
+/datalake/gold <dir>
+/datalake/gold/_catalogo <dir>
+/datalake/gold/agg_excesso <dir>
+/datalake/gold/agg_excesso/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/gold/agg_excesso/part-00000-e23b9bef-19ee-4c95-ad7b-f49bf5eaa990-c000.zstd.parquet 1778547 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743969_3145 len=1778547 Live_repl=2
+
+/datalake/gold/agg_mensal_uf <dir>
+/datalake/gold/agg_mensal_uf/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/gold/agg_mensal_uf/part-00000-4f714e84-146b-4379-b94b-df970e6eefa3-c000.zstd.parquet 603051 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743968_3144 len=603051 Live_repl=2
+
+/datalake/gold/agg_nascimentos_uf_ano <dir>
+/datalake/gold/agg_nascimentos_uf_ano/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/gold/agg_nascimentos_uf_ano/part-00000-fab96d53-ec8f-40cd-bdaa-fde1713bed3f-c000.zstd.parquet 22874 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743971_3147 len=22874 Live_repl=2
+
+/datalake/gold/agg_populacao <dir>
+/datalake/gold/agg_populacao/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/gold/agg_populacao/part-00000-9adaf95c-e388-4f60-8169-a00b38ed2f7e-c000.zstd.parquet 44785 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743967_3143 len=44785 Live_repl=2
+
+/datalake/gold/agg_taxa_padronizada <dir>
+/datalake/gold/agg_taxa_padronizada/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/gold/agg_taxa_padronizada/part-00000-d345c64d-0587-4dac-af6a-a1b1fd6d4d3d-c000.zstd.parquet 21216 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743970_3146 len=21216 Live_repl=2
+
+/datalake/gold/dim_causa <dir>
+/datalake/gold/dim_causa/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/gold/dim_causa/part-00000-029a59df-bf8e-441e-a464-e69c682e342c-c000.zstd.parquet 134430 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743950_3126 len=134430 Live_repl=2
+
+/datalake/gold/dim_local <dir>
+/datalake/gold/dim_local/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/gold/dim_local/part-00000-39bfbdb2-46ea-4147-b3de-2cf2a07b84a3-c000.zstd.parquet 158498 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743949_3125 len=158498 Live_repl=2
+
+/datalake/gold/dim_ocorrencia <dir>
+/datalake/gold/dim_ocorrencia/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/gold/dim_ocorrencia/part-00000-8eda347a-7654-4ebd-aa98-0bce7e5279bf-c000.zstd.parquet 2690 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743952_3128 len=2690 Live_repl=2
+
+/datalake/gold/dim_perfil <dir>
+/datalake/gold/dim_perfil/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/gold/dim_perfil/part-00000-74b1bc5c-c8f5-4084-8059-222b8f8ca083-c000.zstd.parquet 23129 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743951_3127 len=23129 Live_repl=2
+
+/datalake/gold/dim_tempo <dir>
+/datalake/gold/dim_tempo/_SUCCESS 0 bytes, replicated: replication=2, 0 block(s):  OK
+
+/datalake/gold/dim_tempo/part-00000-de87b0eb-ed48-4a29-8963-f62a0a44618f-c000.zstd.parquet 33739 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743948_3124 len=33739 Live_repl=2
+
+/datalake/gold/fato_obito <dir>
+/datalake/gold/fato_obito/ano=2010 <dir>
+/datalake/gold/fato_obito/ano=2010/part-00006-cf4d2b3e-5e04-4a13-ba41-16b9b4dbfa22.c000.zstd.parquet 15530779 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743960_3136 len=15530779 Live_repl=2
+
+/datalake/gold/fato_obito/ano=2011 <dir>
+/datalake/gold/fato_obito/ano=2011/part-00004-cf4d2b3e-5e04-4a13-ba41-16b9b4dbfa22.c000.zstd.parquet 15969198 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743957_3133 len=15969198 Live_repl=2
+
+/datalake/gold/fato_obito/ano=2012 <dir>
+/datalake/gold/fato_obito/ano=2012/part-00007-cf4d2b3e-5e04-4a13-ba41-16b9b4dbfa22.c000.zstd.parquet 16152964 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743954_3130 len=16152964 Live_repl=2
+
+/datalake/gold/fato_obito/ano=2013 <dir>
+/datalake/gold/fato_obito/ano=2013/part-00003-cf4d2b3e-5e04-4a13-ba41-16b9b4dbfa22.c000.zstd.parquet 16563928 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743953_3129 len=16563928 Live_repl=2
+
+/datalake/gold/fato_obito/ano=2014 <dir>
+/datalake/gold/fato_obito/ano=2014/part-00011-cf4d2b3e-5e04-4a13-ba41-16b9b4dbfa22.c000.zstd.parquet 16882697 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743964_3140 len=16882697 Live_repl=2
+
+/datalake/gold/fato_obito/ano=2015 <dir>
+/datalake/gold/fato_obito/ano=2015/part-00000-cf4d2b3e-5e04-4a13-ba41-16b9b4dbfa22.c000.zstd.parquet 17468503 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743956_3132 len=17468503 Live_repl=2
+
+/datalake/gold/fato_obito/ano=2016 <dir>
+/datalake/gold/fato_obito/ano=2016/part-00012-cf4d2b3e-5e04-4a13-ba41-16b9b4dbfa22.c000.zstd.parquet 18033981 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743965_3141 len=18033981 Live_repl=2
+
+/datalake/gold/fato_obito/ano=2017 <dir>
+/datalake/gold/fato_obito/ano=2017/part-00012-cf4d2b3e-5e04-4a13-ba41-16b9b4dbfa22.c000.zstd.parquet 17910785 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743966_3142 len=17910785 Live_repl=2
+
+/datalake/gold/fato_obito/ano=2018 <dir>
+/datalake/gold/fato_obito/ano=2018/part-00009-cf4d2b3e-5e04-4a13-ba41-16b9b4dbfa22.c000.zstd.parquet 18083968 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743961_3137 len=18083968 Live_repl=2
+
+/datalake/gold/fato_obito/ano=2019 <dir>
+/datalake/gold/fato_obito/ano=2019/part-00005-cf4d2b3e-5e04-4a13-ba41-16b9b4dbfa22.c000.zstd.parquet 18555541 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743959_3135 len=18555541 Live_repl=2
+
+/datalake/gold/fato_obito/ano=2020 <dir>
+/datalake/gold/fato_obito/ano=2020/part-00008-cf4d2b3e-5e04-4a13-ba41-16b9b4dbfa22.c000.zstd.parquet 21420411 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743962_3138 len=21420411 Live_repl=2
+
+/datalake/gold/fato_obito/ano=2021 <dir>
+/datalake/gold/fato_obito/ano=2021/part-00002-cf4d2b3e-5e04-4a13-ba41-16b9b4dbfa22.c000.zstd.parquet 25015821 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743958_3134 len=25015821 Live_repl=2
+
+/datalake/gold/fato_obito/ano=2022 <dir>
+/datalake/gold/fato_obito/ano=2022/part-00010-cf4d2b3e-5e04-4a13-ba41-16b9b4dbfa22.c000.zstd.parquet 21290863 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743963_3139 len=21290863 Live_repl=2
+
+/datalake/gold/fato_obito/ano=2023 <dir>
+/datalake/gold/fato_obito/ano=2023/part-00001-cf4d2b3e-5e04-4a13-ba41-16b9b4dbfa22.c000.zstd.parquet 20165084 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-598091321-172.19.0.2-1796013270194:blk_1073743955_3131 len=20165084 Live_repl=2
+
+
+Status: HEALTHY
+ Number of data-nodes:	2
+ Number of racks:		1
+ Total dirs:			27
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	261867482 B
+ Total files:	34
+ Total blocks (validated):	24 (avg. block size 10911145 B)
+ Minimally replicated blocks:	24 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	2
+ Average block replication:	2.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Mon Nov 30 09:59:19 BRT 2026 in 7 milliseconds
+
+
+The filesystem under path '/datalake/gold' is HEALTHY

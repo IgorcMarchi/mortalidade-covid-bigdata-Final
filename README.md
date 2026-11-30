@@ -6,7 +6,7 @@ Nesta parte, a base é ampliada e levada para um cluster Hadoop (HDFS + YARN) co
 
 **Pergunta central:** para esta base e estas consultas, quando vale a pena usar processamento distribuído, e qual modelo de armazenamento, relacional ou de documentos, serve melhor ao consumo analítico?
 
-> **Situação atual:** Etapas 1 (ambiente e ingestão na Bronze) e 2 (processamento com Spark e camada Silver) concluídas. As próximas são Gold, Supabase e MongoDB Atlas, testes de desempenho, visualizações e painel, e o relatório.
+> **Situação atual:** Etapas 1 (ambiente e ingestão na Bronze), 2 (processamento com Spark e camada Silver) e 3 (data warehouse na camada Gold) concluídas. As próximas são Supabase e MongoDB Atlas, testes de desempenho, visualizações e painel, e o relatório.
 
 ## Base de dados
 
@@ -28,16 +28,24 @@ Total na Bronze: **58.542.533 linhas** (o enunciado exige no mínimo 50 milhões
 │   ├── ingestao_bronze.py   # download do DATASUS/IBGE e gravação da Bronze no HDFS, por ano
 │   ├── manifesto_ingestao.csv
 │   ├── fsck_bronze.txt      # saída do hdfs fsck da Bronze
-│   └── fsck_silver.txt      # saída do hdfs fsck da Silver
+│   ├── fsck_silver.txt      # saída do hdfs fsck da Silver
+│   └── fsck_gold.txt        # saída do hdfs fsck da Gold
 ├── spark/
 │   ├── comum.py             # sessão Spark, caminhos do HDFS e utilidades
 │   ├── esquemas.py          # schemas explícitos (StructType) da Bronze
-│   └── silver.py            # job Bronze -> Silver (óbitos, nascimentos, população e municípios)
+│   ├── silver.py            # job Bronze -> Silver (óbitos, nascimentos, população e municípios)
+│   └── gold.py              # job Silver -> Gold (esquema estrela, agregadas, catálogo e dicionário)
+├── warehouse/
+│   ├── modelo_dimensional.dbml  # diagrama do modelo dimensional (dbdiagram.io) e a imagem .png
+│   ├── dicionario_gold.md       # dicionário da Gold (também em .csv), gerado pelo job
+│   ├── catalogo.sql             # registro da Gold no Hive Metastore, gerado pelo job
+│   └── consultas.sql            # as 10 consultas analíticas em Spark SQL
 ├── src/                     # módulos reaproveitados da Parte 1 (configuração, coleta do FTP, leitor de DBF, IBGE, estilo dos gráficos)
-├── referencias_parte1/      # contagens da Parte 1 usadas nas validações (manifesto, log de limpeza, validação)
+├── referencias_parte1/      # tabelas da Parte 1 usadas nas validações (contagens, log de limpeza, excesso e taxas)
 ├── notebooks/
 │   ├── 01_ingestao.ipynb    # Etapa 1: ambiente, ingestão, volume, fsck e contas em nuvem
-│   └── 02_silver.ipynb      # Etapa 2: schema explícito x inferência, Silver, validação, joins, partição, explain
+│   ├── 02_silver.ipynb      # Etapa 2: schema explícito x inferência, Silver, validação, joins, partição, explain
+│   └── 03_gold.ipynb        # Etapa 3: esquema estrela, chaves, medidas, catálogo, agregadas e as 10 consultas
 ├── reports/                 # gráficos (figures/) e tabelas (tables/) gerados pelos notebooks
 ├── logs/                    # logs de ingestão e log de decisões da Silver (silver_log.csv)
 └── .env.example             # modelo das credenciais do Supabase e do MongoDB Atlas (sem credenciais reais)
@@ -64,16 +72,20 @@ docker compose exec jupyter python hdfs/ingestao_bronze.py tudo
 # 3. Silver no HDFS (cerca de 35 minutos neste cluster; "spark/silver.py 2021" testa com um ano só, em /tmp)
 docker compose exec jupyter spark-submit spark/silver.py
 
-# 4. Notebooks: abrir http://localhost:8888 ou executar pela linha de comando
+# 4. Gold no HDFS e no Hive Metastore (cerca de 90 segundos; "spark/gold.py catalogo" só refaz o catálogo e o dicionário)
+docker compose exec jupyter spark-submit spark/gold.py
+
+# 5. Notebooks: abrir http://localhost:8888 ou executar pela linha de comando
 docker compose exec jupyter jupyter nbconvert --to notebook --execute --inplace notebooks/01_ingestao.ipynb
 docker compose exec jupyter jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 notebooks/02_silver.ipynb
+docker compose exec jupyter jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 notebooks/03_gold.ipynb
 
 # Parar (os dados do HDFS ficam nos volumes do Docker) ou apagar tudo, inclusive o HDFS
 docker compose stop
 docker compose down -v
 ```
 
-O notebook 02 reaproveita a Silver se ela já existir no HDFS (para reconstruir dentro dele, defina `RECONSTRUIR_SILVER=1`).
+Os notebooks 02 e 03 reaproveitam a Silver e a Gold se elas já existirem no HDFS (para reconstruir dentro deles, defina `RECONSTRUIR_SILVER=1` ou `RECONSTRUIR_GOLD=1`). O catálogo da Gold usa o Hive Metastore embutido do Spark (Derby), guardado no volume `metastore` do contêiner `jupyter`; o Derby aceita uma sessão por vez, então feche o notebook 03 antes de rodar `spark/gold.py` pela linha de comando.
 
 As credenciais do Supabase e do MongoDB Atlas ficam em `.env` (copie de `.env.example`). O arquivo é lido pelo contêiner `jupyter` e não vai para o Git.
 
@@ -106,6 +118,29 @@ Versões: Hadoop 3.4.2, Spark 3.5.9, Java 11 (Temurin) e Python 3.11, numa image
 | `/datalake/silver/populacao` | ano x UF x sexo x faixa etária | | Projeção do IBGE, Revisão 2024 |
 | `/datalake/silver/municipios` | um município | | CADMUN (DATASUS) unida à lista do IBGE |
 
-- Bronze lida com **schema explícito** (`spark/esquemas.py`): a inferência padrão perde colunas que surgiram depois de 2010, e a inferência com `mergeSchema` esbarra em `contador` e `CONTADOR`.
+- Bronze lida com **schema explícito** (`spark/esquemas.py`): a inferência padrão perde colunas que surgiram depois de 2010, e a inferência com `mergeSchema` acerta, mas leva cerca de 2 vezes mais para montar o DataFrame.
 - Partição por **ano**, com os registros ordenados por UF dentro de cada arquivo e row groups de 16 MB: o filtro por ano poda partições, e o filtro por UF pula os row groups cujas estatísticas mínimo e máximo não incluem a UF.
 - Cada regra está em `logs/silver_log.csv`, com os registros afetados no total e só em 2018 a 2023. Nesse período, o SIM tratado no Spark é **idêntico** ao da Parte 1 em linhas, COVID, idade e sexo ignorados e em cada regra do log.
+
+## Camada Gold e data warehouse (Etapa 3)
+
+Processo de negócio: o registro de óbitos no SIM. Grão da fato: **um óbito não fetal declarado** (18.878.605 linhas, uma por óbito da Silver). As tabelas ficam em `/datalake/gold` e no banco `dw_mortalidade` do Hive Metastore, como tabelas externas. O dicionário completo está em [warehouse/dicionario_gold.md](warehouse/dicionario_gold.md), e o diagrama em [warehouse/modelo_dimensional.dbml](warehouse/modelo_dimensional.dbml).
+
+| Tabela | Tipo | Grão | Linhas |
+|---|---|---|---|
+| `fato_obito` | fato (particionada por ano) | um óbito | 18.878.605 |
+| `dim_tempo` | dimensão de tempo | um dia, com semana epidemiológica e período | 5.114 |
+| `dim_local` | dimensão geográfica (papéis: residência e ocorrência) | um município, com UF e região | 5.660 |
+| `dim_causa` | dimensão de mudança lenta do tipo 2 | um código da CID-10 em cada vigência (B34.2 muda em 2020) | 8.048 |
+| `dim_perfil` | minidimensão | sexo, faixa etária, raça/cor, escolaridade e estado civil | 7.893 |
+| `dim_ocorrencia` | minidimensão | local, circunstância, assistência médica e necropsia | 297 |
+| `agg_mensal_uf` | agregada | ano, mês, UF, sexo e grupo de causa | 70.691 |
+| `agg_excesso` | agregada | linha de base, ano, UF, sexo e faixa etária | 49.848 |
+| `agg_taxa_padronizada` | agregada | ano e nível (Brasil, região e UF) | 462 |
+| `agg_nascimentos_uf_ano` | agregada (SIM com SINASC) | ano e UF | 378 |
+| `agg_populacao` | apoio (IBGE) | ano, UF, sexo e faixa etária | 14.364 |
+
+- **Chaves substitutas** determinísticas e membro -1 ("Não informado") em todas as dimensões; nenhuma chave da fato fica sem par.
+- **Medidas:** aditivas na fato (`qtd_obitos`, `obito_covid`, `covid_mencionada`), não aditiva (`idade_anos`) e semiaditiva (população). As agregadas guardam numerador e denominador, para que as taxas sejam recalculadas em qualquer recorte.
+- **Excesso de mortalidade:** linha de base principal com as taxas de 2015 a 2019 por UF, sexo e faixa etária, corrigidas pela tendência de queda das taxas estimada em 2010 a 2019. Com a linha de base 2018 a 2019, a Gold reproduz exatamente as tabelas da Parte 1.
+- **10 consultas analíticas** em [warehouse/consultas.sql](warehouse/consultas.sql): as 6 perguntas da Parte 1 e 4 novas (ondas mensais, mortalidade materna com o SINASC, local do óbito, desigualdade por raça/cor e escolaridade).

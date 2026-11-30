@@ -1,0 +1,137 @@
+tabela,tipo_tabela,grao,linhas,coluna,tipo,papel,descricao
+dim_tempo,dimensão,"um dia de 2010-01-01 a 2023-12-31, mais o membro -1",5114,sk_tempo,int,chave primária (substituta),Chave substituta (AAAAMMDD); -1 para data não informada
+dim_tempo,dimensão,"um dia de 2010-01-01 a 2023-12-31, mais o membro -1",5114,data,date,atributo,Data do óbito
+dim_tempo,dimensão,"um dia de 2010-01-01 a 2023-12-31, mais o membro -1",5114,ano,smallint,atributo,Ano civil
+dim_tempo,dimensão,"um dia de 2010-01-01 a 2023-12-31, mais o membro -1",5114,semestre,tinyint,atributo,Semestre (1 ou 2)
+dim_tempo,dimensão,"um dia de 2010-01-01 a 2023-12-31, mais o membro -1",5114,trimestre,tinyint,atributo,Trimestre (1 a 4)
+dim_tempo,dimensão,"um dia de 2010-01-01 a 2023-12-31, mais o membro -1",5114,mes,tinyint,atributo,Mês (1 a 12)
+dim_tempo,dimensão,"um dia de 2010-01-01 a 2023-12-31, mais o membro -1",5114,nome_mes,string,atributo,Nome do mês
+dim_tempo,dimensão,"um dia de 2010-01-01 a 2023-12-31, mais o membro -1",5114,ano_mes,date,atributo,Primeiro dia do mês (para séries mensais)
+dim_tempo,dimensão,"um dia de 2010-01-01 a 2023-12-31, mais o membro -1",5114,dia,tinyint,atributo,Dia do mês
+dim_tempo,dimensão,"um dia de 2010-01-01 a 2023-12-31, mais o membro -1",5114,dia_semana,tinyint,atributo,"Dia da semana (1 = domingo, 7 = sábado)"
+dim_tempo,dimensão,"um dia de 2010-01-01 a 2023-12-31, mais o membro -1",5114,nome_dia_semana,string,atributo,Nome do dia da semana
+dim_tempo,dimensão,"um dia de 2010-01-01 a 2023-12-31, mais o membro -1",5114,fim_de_semana,boolean,atributo,Sábado ou domingo
+dim_tempo,dimensão,"um dia de 2010-01-01 a 2023-12-31, mais o membro -1",5114,ano_epidemiologico,smallint,atributo,Ano epidemiológico (semanas de domingo a sábado)
+dim_tempo,dimensão,"um dia de 2010-01-01 a 2023-12-31, mais o membro -1",5114,semana_epidemiologica,tinyint,atributo,"Semana epidemiológica (1 a 53), regra do Ministério da Saúde"
+dim_tempo,dimensão,"um dia de 2010-01-01 a 2023-12-31, mais o membro -1",5114,periodo,string,atributo,"Pré-pandemia (2010 a 2019), Pandemia (2020 a 2022) ou Pós-período crítico (2023)"
+dim_tempo,dimensão,"um dia de 2010-01-01 a 2023-12-31, mais o membro -1",5114,linha_base_principal,boolean,atributo,Ano da linha de base principal do excesso (2015 a 2019)
+dim_local,dimensão,"um município do DATASUS (código de 6 dígitos), mais o membro -1",5660,sk_local,int,chave primária (substituta),Chave substituta (ordem do código do município: as UFs ficam em faixas contíguas)
+dim_local,dimensão,"um município do DATASUS (código de 6 dígitos), mais o membro -1",5660,cod_municipio,string,atributo,Código do município no DATASUS (6 dígitos)
+dim_local,dimensão,"um município do DATASUS (código de 6 dígitos), mais o membro -1",5660,cod_municipio_ibge,string,atributo,Código do município no IBGE (7 dígitos)
+dim_local,dimensão,"um município do DATASUS (código de 6 dígitos), mais o membro -1",5660,nome_municipio,string,atributo,Nome do município
+dim_local,dimensão,"um município do DATASUS (código de 6 dígitos), mais o membro -1",5660,municipio_ignorado,boolean,atributo,Código de município ignorado (na UF ou no exterior)
+dim_local,dimensão,"um município do DATASUS (código de 6 dígitos), mais o membro -1",5660,cod_uf,tinyint,atributo,Código IBGE da UF
+dim_local,dimensão,"um município do DATASUS (código de 6 dígitos), mais o membro -1",5660,uf,string,atributo,Sigla da UF
+dim_local,dimensão,"um município do DATASUS (código de 6 dígitos), mais o membro -1",5660,uf_nome,string,atributo,Nome da UF
+dim_local,dimensão,"um município do DATASUS (código de 6 dígitos), mais o membro -1",5660,regiao,string,atributo,Região
+dim_local,dimensão,"um município do DATASUS (código de 6 dígitos), mais o membro -1",5660,mesorregiao,string,atributo,Mesorregião do IBGE
+dim_local,dimensão,"um município do DATASUS (código de 6 dígitos), mais o membro -1",5660,microrregiao,string,atributo,Microrregião do IBGE
+dim_local,dimensão,"um município do DATASUS (código de 6 dígitos), mais o membro -1",5660,capital,boolean,atributo,Capital da UF
+dim_local,dimensão,"um município do DATASUS (código de 6 dígitos), mais o membro -1",5660,amazonia_legal,boolean,atributo,Pertence à Amazônia Legal
+dim_local,dimensão,"um município do DATASUS (código de 6 dígitos), mais o membro -1",5660,faixa_fronteira,boolean,atributo,Pertence à faixa de fronteira
+dim_local,dimensão,"um município do DATASUS (código de 6 dígitos), mais o membro -1",5660,latitude,double,atributo,Latitude da sede
+dim_local,dimensão,"um município do DATASUS (código de 6 dígitos), mais o membro -1",5660,longitude,double,atributo,Longitude da sede
+dim_local,dimensão,"um município do DATASUS (código de 6 dígitos), mais o membro -1",5660,area_km2,double,atributo,Área em km²
+dim_local,dimensão,"um município do DATASUS (código de 6 dígitos), mais o membro -1",5660,fonte,string,atributo,"Origem do cadastro: CADMUN e IBGE, só CADMUN ou só IBGE"
+dim_causa,dimensão (mudança lenta do tipo 2),"um código da CID-10 em cada vigência, mais o membro -1",8048,sk_causa,int,chave primária (substituta),Chave substituta
+dim_causa,dimensão (mudança lenta do tipo 2),"um código da CID-10 em cada vigência, mais o membro -1",8048,cid,string,atributo,"Código da causa básica (CID-10, até 4 caracteres)"
+dim_causa,dimensão (mudança lenta do tipo 2),"um código da CID-10 em cada vigência, mais o membro -1",8048,descricao,string,atributo,Descrição da subcategoria
+dim_causa,dimensão (mudança lenta do tipo 2),"um código da CID-10 em cada vigência, mais o membro -1",8048,categoria,string,atributo,Categoria (3 caracteres)
+dim_causa,dimensão (mudança lenta do tipo 2),"um código da CID-10 em cada vigência, mais o membro -1",8048,categoria_descricao,string,atributo,Descrição da categoria
+dim_causa,dimensão (mudança lenta do tipo 2),"um código da CID-10 em cada vigência, mais o membro -1",8048,capitulo,string,atributo,Capítulo da CID-10
+dim_causa,dimensão (mudança lenta do tipo 2),"um código da CID-10 em cada vigência, mais o membro -1",8048,grupo_causa,string,atributo,Grande grupo de causa da Parte 1
+dim_causa,dimensão (mudança lenta do tipo 2),"um código da CID-10 em cada vigência, mais o membro -1",8048,covid,boolean,atributo,"Causa básica de COVID-19 (B34.2, U07.1, U07.2, U10.9 a partir de 2020)"
+dim_causa,dimensão (mudança lenta do tipo 2),"um código da CID-10 em cada vigência, mais o membro -1",8048,causa_materna,boolean,atributo,"Causa obstétrica (capítulo XV, O00 a O99, exceto O96 e O97)"
+dim_causa,dimensão (mudança lenta do tipo 2),"um código da CID-10 em cada vigência, mais o membro -1",8048,vigencia_inicio,date,atributo,Início da vigência desta versão do código
+dim_causa,dimensão (mudança lenta do tipo 2),"um código da CID-10 em cada vigência, mais o membro -1",8048,vigencia_fim,date,atributo,Fim da vigência desta versão do código
+dim_perfil,minidimensão,"uma combinação observada dos atributos demográficos, mais o membro -1",7893,sk_perfil,int,chave primária (substituta),Chave substituta
+dim_perfil,minidimensão,"uma combinação observada dos atributos demográficos, mais o membro -1",7893,sexo,string,atributo,Sexo
+dim_perfil,minidimensão,"uma combinação observada dos atributos demográficos, mais o membro -1",7893,faixa_etaria,string,atributo,Faixa etária quinquenal (a mesma da população do IBGE)
+dim_perfil,minidimensão,"uma combinação observada dos atributos demográficos, mais o membro -1",7893,faixa_etaria_ampla,string,atributo,Faixa etária ampla da Parte 1
+dim_perfil,minidimensão,"uma combinação observada dos atributos demográficos, mais o membro -1",7893,raca_cor,string,atributo,Raça/cor
+dim_perfil,minidimensão,"uma combinação observada dos atributos demográficos, mais o membro -1",7893,escolaridade_anos,string,atributo,"Anos de estudo (campo ESC, existe em todos os anos)"
+dim_perfil,minidimensão,"uma combinação observada dos atributos demográficos, mais o membro -1",7893,estado_civil,string,atributo,Estado civil
+dim_ocorrencia,minidimensão,"uma combinação observada dos atributos do atendimento, mais o membro -1",297,sk_ocorrencia,int,chave primária (substituta),Chave substituta
+dim_ocorrencia,minidimensão,"uma combinação observada dos atributos do atendimento, mais o membro -1",297,local_ocorrencia,string,atributo,Local de ocorrência do óbito
+dim_ocorrencia,minidimensão,"uma combinação observada dos atributos do atendimento, mais o membro -1",297,circunstancia_obito,string,atributo,Circunstância (mortes por causas externas)
+dim_ocorrencia,minidimensão,"uma combinação observada dos atributos do atendimento, mais o membro -1",297,assistencia_medica,string,atributo,Recebeu assistência médica
+dim_ocorrencia,minidimensão,"uma combinação observada dos atributos do atendimento, mais o membro -1",297,necropsia,string,atributo,Houve necropsia
+fato_obito,fato,um óbito não fetal declarado no SIM (2010 a 2023),18878605,id_registro,bigint,dimensão degenerada,Dimensão degenerada: identificador do registro na Silver
+fato_obito,fato,um óbito não fetal declarado no SIM (2010 a 2023),18878605,sk_tempo,int,chave estrangeira,Chave da data do óbito (dim_tempo)
+fato_obito,fato,um óbito não fetal declarado no SIM (2010 a 2023),18878605,sk_local_residencia,int,chave estrangeira,"Chave do município de residência (dim_local, papel residência)"
+fato_obito,fato,um óbito não fetal declarado no SIM (2010 a 2023),18878605,sk_local_ocorrencia,int,chave estrangeira,"Chave do município de ocorrência (dim_local, papel ocorrência)"
+fato_obito,fato,um óbito não fetal declarado no SIM (2010 a 2023),18878605,sk_causa,int,chave estrangeira,Chave da causa básica (dim_causa)
+fato_obito,fato,um óbito não fetal declarado no SIM (2010 a 2023),18878605,sk_perfil,int,chave estrangeira,Chave do perfil demográfico (dim_perfil)
+fato_obito,fato,um óbito não fetal declarado no SIM (2010 a 2023),18878605,sk_ocorrencia,int,chave estrangeira,Chave das circunstâncias (dim_ocorrencia)
+fato_obito,fato,um óbito não fetal declarado no SIM (2010 a 2023),18878605,idade_anos,smallint,medida não aditiva,"Medida não aditiva: idade ao morrer, em anos (média e mediana; nunca somar)"
+fato_obito,fato,um óbito não fetal declarado no SIM (2010 a 2023),18878605,qtd_obitos,tinyint,medida aditiva,Medida aditiva: 1 por óbito
+fato_obito,fato,um óbito não fetal declarado no SIM (2010 a 2023),18878605,obito_covid,tinyint,medida aditiva,Medida aditiva: 1 se a causa básica é COVID-19
+fato_obito,fato,um óbito não fetal declarado no SIM (2010 a 2023),18878605,covid_mencionada,tinyint,medida aditiva,Medida aditiva: 1 se a COVID-19 aparece em qualquer linha da declaração
+fato_obito,fato,um óbito não fetal declarado no SIM (2010 a 2023),18878605,ano,int,partição,Ano do óbito (coluna de partição; repete dim_tempo.ano para a poda de partição)
+agg_populacao,tabela de apoio,"ano, UF, sexo e faixa etária quinquenal",14364,ano,smallint,coluna,Ano
+agg_populacao,tabela de apoio,"ano, UF, sexo e faixa etária quinquenal",14364,uf,string,coluna,Sigla da UF
+agg_populacao,tabela de apoio,"ano, UF, sexo e faixa etária quinquenal",14364,regiao,string,coluna,Região
+agg_populacao,tabela de apoio,"ano, UF, sexo e faixa etária quinquenal",14364,sexo,string,coluna,Sexo
+agg_populacao,tabela de apoio,"ano, UF, sexo e faixa etária quinquenal",14364,faixa_etaria,string,coluna,Faixa etária quinquenal
+agg_populacao,tabela de apoio,"ano, UF, sexo e faixa etária quinquenal",14364,faixa_etaria_ampla,string,coluna,Faixa etária ampla
+agg_populacao,tabela de apoio,"ano, UF, sexo e faixa etária quinquenal",14364,populacao,bigint,coluna,População projetada em 1º de julho
+agg_mensal_uf,agregada,"ano, mês, UF de residência, sexo e grupo de causa",70691,ano,int,coluna,Ano
+agg_mensal_uf,agregada,"ano, mês, UF de residência, sexo e grupo de causa",70691,mes,tinyint,coluna,Mês
+agg_mensal_uf,agregada,"ano, mês, UF de residência, sexo e grupo de causa",70691,ano_mes,date,coluna,Primeiro dia do mês
+agg_mensal_uf,agregada,"ano, mês, UF de residência, sexo e grupo de causa",70691,uf,string,coluna,Sigla da UF de residência
+agg_mensal_uf,agregada,"ano, mês, UF de residência, sexo e grupo de causa",70691,regiao,string,coluna,Região de residência
+agg_mensal_uf,agregada,"ano, mês, UF de residência, sexo e grupo de causa",70691,sexo,string,coluna,Sexo
+agg_mensal_uf,agregada,"ano, mês, UF de residência, sexo e grupo de causa",70691,grupo_causa,string,coluna,Grande grupo de causa
+agg_mensal_uf,agregada,"ano, mês, UF de residência, sexo e grupo de causa",70691,obitos,bigint,coluna,Óbitos (aditiva)
+agg_mensal_uf,agregada,"ano, mês, UF de residência, sexo e grupo de causa",70691,obitos_covid,bigint,coluna,Óbitos com COVID-19 como causa básica (aditiva)
+agg_mensal_uf,agregada,"ano, mês, UF de residência, sexo e grupo de causa",70691,obitos_covid_mencionada,bigint,coluna,Óbitos com COVID-19 mencionada (aditiva)
+agg_mensal_uf,agregada,"ano, mês, UF de residência, sexo e grupo de causa",70691,soma_idade,bigint,coluna,Soma das idades conhecidas (só para recalcular a idade média)
+agg_mensal_uf,agregada,"ano, mês, UF de residência, sexo e grupo de causa",70691,obitos_idade_conhecida,bigint,coluna,Óbitos com idade conhecida (denominador da idade média)
+agg_excesso,agregada,"linha de base, ano, UF, sexo e faixa etária",49848,linha_base,string,coluna,"2015-2019 com tendência (principal), 2015-2019 sem tendência (sensibilidade) ou 2018-2019 (a da Parte 1, para conferência)"
+agg_excesso,agregada,"linha de base, ano, UF, sexo e faixa etária",49848,ano,int,coluna,Ano
+agg_excesso,agregada,"linha de base, ano, UF, sexo e faixa etária",49848,uf,string,coluna,Sigla da UF
+agg_excesso,agregada,"linha de base, ano, UF, sexo e faixa etária",49848,regiao,string,coluna,Região
+agg_excesso,agregada,"linha de base, ano, UF, sexo e faixa etária",49848,sexo,string,coluna,Sexo
+agg_excesso,agregada,"linha de base, ano, UF, sexo e faixa etária",49848,faixa_etaria,string,coluna,Faixa etária quinquenal
+agg_excesso,agregada,"linha de base, ano, UF, sexo e faixa etária",49848,faixa_etaria_ampla,string,coluna,Faixa etária ampla
+agg_excesso,agregada,"linha de base, ano, UF, sexo e faixa etária",49848,celula_conhecida,boolean,coluna,Sexo e faixa etária conhecidos (só essas células têm população e esperado)
+agg_excesso,agregada,"linha de base, ano, UF, sexo e faixa etária",49848,observado,bigint,coluna,Óbitos observados (aditiva)
+agg_excesso,agregada,"linha de base, ano, UF, sexo e faixa etária",49848,obitos_covid,bigint,coluna,Óbitos por COVID-19 (aditiva)
+agg_excesso,agregada,"linha de base, ano, UF, sexo e faixa etária",49848,populacao,bigint,coluna,População da célula (vazia nas células com sexo ou idade ignorados)
+agg_excesso,agregada,"linha de base, ano, UF, sexo e faixa etária",49848,obitos_base,bigint,coluna,Óbitos da célula somados nos anos da linha de base
+agg_excesso,agregada,"linha de base, ano, UF, sexo e faixa etária",49848,populacao_base,bigint,coluna,População da célula somada nos anos da linha de base
+agg_excesso,agregada,"linha de base, ano, UF, sexo e faixa etária",49848,fator_tendencia,double,coluna,"exp(b x (ano - ano central da base)), com b = tendência anual do log da taxa do sexo e da faixa no Brasil em 2010-2019; 1 nas linhas de base sem tendência"
+agg_excesso,agregada,"linha de base, ano, UF, sexo e faixa etária",49848,esperado,double,coluna,Esperado = taxa da linha de base x fator de tendência x população (para análises por sexo ou idade)
+agg_excesso,agregada,"linha de base, ano, UF, sexo e faixa etária",49848,var_esperado,double,coluna,Variância de Poisson do esperado
+agg_excesso,agregada,"linha de base, ano, UF, sexo e faixa etária",49848,esperado_ajustado,double,coluna,"Esperado x fator de ignorados da UF (para análises por Brasil, região ou UF)"
+agg_excesso,agregada,"linha de base, ano, UF, sexo e faixa etária",49848,var_esperado_ajustada,double,coluna,Variância do esperado ajustado
+agg_taxa_padronizada,agregada,"ano e nível geográfico (Brasil, região ou UF)",462,nivel,string,coluna,"Brasil, Região ou UF"
+agg_taxa_padronizada,agregada,"ano e nível geográfico (Brasil, região ou UF)",462,regiao,string,coluna,Região (Brasil no nível nacional)
+agg_taxa_padronizada,agregada,"ano e nível geográfico (Brasil, região ou UF)",462,uf,string,coluna,Sigla da UF (vazia nos níveis Brasil e Região)
+agg_taxa_padronizada,agregada,"ano e nível geográfico (Brasil, região ou UF)",462,ano,int,coluna,Ano
+agg_taxa_padronizada,agregada,"ano e nível geográfico (Brasil, região ou UF)",462,obitos,bigint,coluna,"Óbitos (todos, inclusive sexo ou idade ignorados)"
+agg_taxa_padronizada,agregada,"ano e nível geográfico (Brasil, região ou UF)",462,obitos_covid,bigint,coluna,Óbitos por COVID-19
+agg_taxa_padronizada,agregada,"ano e nível geográfico (Brasil, região ou UF)",462,populacao,bigint,coluna,População
+agg_taxa_padronizada,agregada,"ano e nível geográfico (Brasil, região ou UF)",462,taxa_bruta_100k,double,coluna,Óbitos por 100 mil habitantes
+agg_taxa_padronizada,agregada,"ano e nível geográfico (Brasil, região ou UF)",462,taxa_covid_bruta_100k,double,coluna,Óbitos por COVID-19 por 100 mil habitantes
+agg_taxa_padronizada,agregada,"ano e nível geográfico (Brasil, região ou UF)",462,taxa_padronizada_100k,double,coluna,"Taxa padronizada por idade e sexo, corrigida pelos ignorados"
+agg_taxa_padronizada,agregada,"ano e nível geográfico (Brasil, região ou UF)",462,taxa_covid_padronizada_100k,double,coluna,Taxa de COVID-19 padronizada por idade e sexo
+agg_taxa_padronizada,agregada,"ano e nível geográfico (Brasil, região ou UF)",462,fator_ignorados,double,coluna,Óbitos totais / óbitos com sexo e idade conhecidos
+agg_nascimentos_uf_ano,agregada,ano e UF de residência da mãe,378,ano,smallint,coluna,Ano
+agg_nascimentos_uf_ano,agregada,ano e UF de residência da mãe,378,uf,string,coluna,Sigla da UF de residência
+agg_nascimentos_uf_ano,agregada,ano e UF de residência da mãe,378,regiao,string,coluna,Região
+agg_nascimentos_uf_ano,agregada,ano e UF de residência da mãe,378,nascidos_vivos,bigint,coluna,Nascidos vivos (SINASC)
+agg_nascimentos_uf_ano,agregada,ano e UF de residência da mãe,378,nascidos_peso_informado,bigint,coluna,Nascidos vivos com peso informado
+agg_nascimentos_uf_ano,agregada,ano e UF de residência da mãe,378,nascidos_baixo_peso,bigint,coluna,Nascidos com menos de 2.500 g
+agg_nascimentos_uf_ano,agregada,ano e UF de residência da mãe,378,nascidos_gestacao_informada,bigint,coluna,Nascidos vivos com duração da gestação informada
+agg_nascimentos_uf_ano,agregada,ano e UF de residência da mãe,378,nascidos_prematuros,bigint,coluna,Nascidos com menos de 37 semanas
+agg_nascimentos_uf_ano,agregada,ano e UF de residência da mãe,378,partos_informados,bigint,coluna,Nascidos vivos com tipo de parto informado
+agg_nascimentos_uf_ano,agregada,ano e UF de residência da mãe,378,partos_cesareos,bigint,coluna,Nascidos de parto cesáreo
+agg_nascimentos_uf_ano,agregada,ano e UF de residência da mãe,378,nascidos_maes_adolescentes,bigint,coluna,Nascidos de mães com menos de 20 anos
+agg_nascimentos_uf_ano,agregada,ano e UF de residência da mãe,378,obitos_infantis,bigint,coluna,Óbitos com menos de 1 ano de idade (SIM)
+agg_nascimentos_uf_ano,agregada,ano e UF de residência da mãe,378,obitos_maternos,bigint,coluna,Óbitos de mulheres por causa obstétrica (SIM)
+agg_nascimentos_uf_ano,agregada,ano e UF de residência da mãe,378,taxa_mortalidade_infantil,double,coluna,Óbitos infantis por mil nascidos vivos
+agg_nascimentos_uf_ano,agregada,ano e UF de residência da mãe,378,razao_mortalidade_materna,double,coluna,Óbitos maternos por 100 mil nascidos vivos
+agg_nascimentos_uf_ano,agregada,ano e UF de residência da mãe,378,pct_baixo_peso,double,coluna,Percentual de baixo peso entre os nascidos com peso informado
+agg_nascimentos_uf_ano,agregada,ano e UF de residência da mãe,378,pct_prematuros,double,coluna,Percentual de prematuros entre os nascidos com gestação informada
+agg_nascimentos_uf_ano,agregada,ano e UF de residência da mãe,378,pct_cesareas,double,coluna,Percentual de cesáreas entre os partos informados

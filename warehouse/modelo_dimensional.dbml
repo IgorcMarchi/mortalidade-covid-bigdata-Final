@@ -1,0 +1,206 @@
+// Modelo dimensional da camada Gold (esquema estrela)
+// Para ver e exportar a imagem: abra https://dbdiagram.io/d, cole este arquivo e use Export > PNG.
+// A imagem exportada fica em warehouse/modelo_dimensional.png.
+
+Project mortalidade_dw {
+  database_type: 'Spark SQL (Hive Metastore), PostgreSQL no Supabase'
+  Note: '''
+  Processo de negócio: registro de óbitos no SIM.
+  Grão da fato: um óbito não fetal declarado (2010 a 2023).
+  Toda dimensão tem o membro -1 (Não informado).
+  '''
+}
+
+Table fato_obito {
+  id_registro bigint [note: 'dimensão degenerada (rastreio até a Silver)']
+  sk_tempo int [not null, ref: > dim_tempo.sk_tempo]
+  sk_local_residencia int [not null, ref: > dim_local.sk_local, note: 'papel: residência']
+  sk_local_ocorrencia int [not null, ref: > dim_local.sk_local, note: 'papel: ocorrência']
+  sk_causa int [not null, ref: > dim_causa.sk_causa]
+  sk_perfil int [not null, ref: > dim_perfil.sk_perfil]
+  sk_ocorrencia int [not null, ref: > dim_ocorrencia.sk_ocorrencia]
+  idade_anos smallint [note: 'medida não aditiva']
+  qtd_obitos tinyint [note: 'medida aditiva (1 por óbito)']
+  obito_covid tinyint [note: 'medida aditiva']
+  covid_mencionada tinyint [note: 'medida aditiva']
+  ano int [note: 'partição (inferida da pasta ano=AAAA)']
+  Note: 'Fato: um óbito. Particionada por ano.'
+}
+
+Table dim_tempo {
+  sk_tempo int [pk, note: 'AAAAMMDD']
+  data date
+  ano smallint
+  semestre tinyint
+  trimestre tinyint
+  mes tinyint
+  nome_mes varchar
+  ano_mes date
+  dia tinyint
+  dia_semana tinyint
+  nome_dia_semana varchar
+  fim_de_semana boolean
+  ano_epidemiologico smallint
+  semana_epidemiologica tinyint
+  periodo varchar [note: 'Pré-pandemia, Pandemia, Pós-período crítico']
+  linha_base_principal boolean
+  Note: 'Dimensão de tempo: um dia'
+}
+
+Table dim_local {
+  sk_local int [pk]
+  cod_municipio varchar [note: '6 dígitos (DATASUS)']
+  cod_municipio_ibge varchar [note: '7 dígitos (IBGE)']
+  nome_municipio varchar
+  municipio_ignorado boolean
+  cod_uf tinyint
+  uf varchar
+  uf_nome varchar
+  regiao varchar
+  mesorregiao varchar
+  microrregiao varchar
+  capital boolean
+  amazonia_legal boolean
+  faixa_fronteira boolean
+  latitude double
+  longitude double
+  area_km2 double
+  fonte varchar
+  Note: 'Dimensão geográfica: um município (hierarquia município, UF, região)'
+}
+
+Table dim_causa {
+  sk_causa int [pk]
+  cid varchar
+  descricao varchar
+  categoria varchar
+  categoria_descricao varchar
+  capitulo varchar
+  grupo_causa varchar
+  covid boolean
+  causa_materna boolean
+  vigencia_inicio date
+  vigencia_fim date
+  Note: 'Causa básica (CID-10). Tipo 2: B34.2 tem uma versão antes de 2020 e outra (COVID-19) depois'
+}
+
+Table dim_perfil {
+  sk_perfil int [pk]
+  sexo varchar
+  faixa_etaria varchar
+  faixa_etaria_ampla varchar
+  raca_cor varchar
+  escolaridade_anos varchar
+  estado_civil varchar
+  Note: 'Minidimensão demográfica'
+}
+
+Table dim_ocorrencia {
+  sk_ocorrencia int [pk]
+  local_ocorrencia varchar
+  circunstancia_obito varchar
+  assistencia_medica varchar
+  necropsia varchar
+  Note: 'Minidimensão do atendimento'
+}
+
+TableGroup estrela {
+  fato_obito
+  dim_tempo
+  dim_local
+  dim_causa
+  dim_perfil
+  dim_ocorrencia
+}
+
+// Agregadas e tabela de apoio (sem chave estrangeira: guardam atributos já resolvidos)
+Table agg_populacao {
+  ano smallint
+  uf varchar
+  regiao varchar
+  sexo varchar
+  faixa_etaria varchar
+  faixa_etaria_ampla varchar
+  populacao bigint [note: 'semiaditiva: não somar entre anos']
+  Note: 'Apoio: projeção da população do IBGE'
+}
+
+Table agg_mensal_uf {
+  ano smallint
+  mes tinyint
+  ano_mes date
+  uf varchar
+  regiao varchar
+  sexo varchar
+  grupo_causa varchar
+  obitos bigint
+  obitos_covid bigint
+  obitos_covid_mencionada bigint
+  soma_idade bigint
+  obitos_idade_conhecida bigint
+}
+
+Table agg_excesso {
+  linha_base varchar
+  ano smallint
+  uf varchar
+  regiao varchar
+  sexo varchar
+  faixa_etaria varchar
+  faixa_etaria_ampla varchar
+  celula_conhecida boolean
+  observado bigint
+  obitos_covid bigint
+  populacao bigint
+  obitos_base bigint
+  populacao_base bigint
+  fator_tendencia double
+  esperado double
+  var_esperado double
+  esperado_ajustado double
+  var_esperado_ajustada double
+}
+
+Table agg_taxa_padronizada {
+  nivel varchar
+  regiao varchar
+  uf varchar
+  ano smallint
+  obitos bigint
+  obitos_covid bigint
+  populacao bigint
+  taxa_bruta_100k double
+  taxa_covid_bruta_100k double
+  taxa_padronizada_100k double
+  taxa_covid_padronizada_100k double
+  fator_ignorados double
+}
+
+Table agg_nascimentos_uf_ano {
+  ano smallint
+  uf varchar
+  regiao varchar
+  nascidos_vivos bigint
+  nascidos_peso_informado bigint
+  nascidos_baixo_peso bigint
+  nascidos_gestacao_informada bigint
+  nascidos_prematuros bigint
+  partos_informados bigint
+  partos_cesareos bigint
+  nascidos_maes_adolescentes bigint
+  obitos_infantis bigint
+  obitos_maternos bigint
+  taxa_mortalidade_infantil double
+  razao_mortalidade_materna double
+  pct_baixo_peso double
+  pct_prematuros double
+  pct_cesareas double
+}
+
+TableGroup agregadas {
+  agg_populacao
+  agg_mensal_uf
+  agg_excesso
+  agg_taxa_padronizada
+  agg_nascimentos_uf_ano
+}

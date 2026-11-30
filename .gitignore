@@ -11,6 +11,12 @@ data/
 # Logs volumosos de execução (o da Silver é pequeno e documenta os tempos da construção)
 logs/*_stdout.txt
 !logs/silver_stdout.txt
+!logs/gold_stdout.txt
+
+# Hive Metastore embutido (fica no volume metastore do Docker; estes só aparecem se algo rodar fora dele)
+derby.log
+metastore_db/
+spark-warehouse/
 
 # Credenciais: nunca versionar
 .env

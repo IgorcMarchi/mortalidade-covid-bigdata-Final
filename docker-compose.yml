@@ -5,6 +5,7 @@
 #   worker1, worker2 DataNode + NodeManager (dados e execução)
 #   historyserver    Spark History Server                       http://localhost:18080
 #   jupyter          driver do Spark (modo cliente) + JupyterLab http://localhost:8888  (Spark UI: 4040)
+#                    e Hive Metastore embutido (Derby, volume metastore) do catálogo da Gold
 #
 # Subir:   docker compose up -d --build
 # Parar:   docker compose stop        (os dados do HDFS ficam nos volumes)
@@ -106,6 +107,9 @@ services:
       - "127.0.0.1:4041:4041"
     volumes:
       - .:/projeto
+      # Hive Metastore embutido (Derby) do catálogo da Gold. Fica num volume próprio porque o
+      # Derby precisa de travas de arquivo, que a pasta montada do Windows não oferece bem.
+      - metastore:/metastore
     depends_on:
       namenode:
         condition: service_healthy
@@ -116,3 +120,4 @@ volumes:
   namenode:
   worker1:
   worker2:
+  metastore:
