@@ -19,3 +19,5 @@ geopandas==1.0.1
 jupyterlab==4.2.5
 ipykernel==6.29.5
 nbconvert==7.16.4
+# Painel (Etapa 6): para rodar o app localmente no contêiner jupyter (porta 8501) e expor com Ngrok
+streamlit==1.40.1

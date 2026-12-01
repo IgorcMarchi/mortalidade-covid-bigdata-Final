@@ -1,0 +1,7 @@
+# Dependências do painel (Streamlit Community Cloud instala este arquivo)
+streamlit==1.40.1
+pandas==2.2.3
+numpy==1.26.4
+plotly==5.24.1
+psycopg[binary]==3.2.3
+pymongo==4.10.1

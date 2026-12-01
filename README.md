@@ -6,7 +6,7 @@ Nesta parte, a base é ampliada e levada para um cluster Hadoop (HDFS + YARN) co
 
 **Pergunta central:** para esta base e estas consultas, quando vale a pena usar processamento distribuído, e qual modelo de armazenamento, relacional ou de documentos, serve melhor ao consumo analítico?
 
-> **Situação atual:** Etapas 1 (ambiente e ingestão na Bronze), 2 (processamento com Spark e camada Silver), 3 (data warehouse na camada Gold), 4 (Supabase e MongoDB Atlas) e 5 (testes de desempenho) concluídas. As próximas são as visualizações e o painel em Streamlit, e o relatório.
+> **Situação atual:** Etapas 1 (ambiente e ingestão na Bronze), 2 (processamento com Spark e camada Silver), 3 (data warehouse na camada Gold), 4 (Supabase e MongoDB Atlas), 5 (testes de desempenho) e 6 (visualizações e painel em Streamlit) concluídas. Falta o relatório com a apresentação.
 
 ## Base de dados
 
@@ -49,6 +49,13 @@ Total na Bronze: **58.542.533 linhas** (o enunciado exige no mínimo 50 milhões
 ├── mongodb/
 │   ├── carga.py             # modelo de documentos, carga com insert_many, validador e índices
 │   └── pipelines.py         # as 10 consultas como pipelines de agregação
+├── app/
+│   ├── streamlit_app.py     # painel: Supabase ou MongoDB, 3 filtros no banco, 3 abas, tempo de cada consulta
+│   ├── fontes.py            # as consultas do painel em SQL e em pipelines (filtros dentro da consulta)
+│   ├── desempenho.py        # preparação de benchmarks/resultados.csv para os gráficos
+│   ├── dados/ufs_br.geojson # limites das UFs (IBGE, malha mínima) para o mapa
+│   └── requirements.txt     # dependências do painel (Streamlit Community Cloud)
+├── .streamlit/              # config.toml (tema) e secrets.toml.example (o secrets.toml real não vai para o Git)
 ├── benchmarks/
 │   ├── executar.py          # os 12 experimentos (E1 a E12), com o protocolo do enunciado
 │   ├── comum.py             # resultados.csv, vigia de memória e tempo, métricas do Spark
@@ -66,7 +73,8 @@ Total na Bronze: **58.542.533 linhas** (o enunciado exige no mínimo 50 milhões
 │   ├── 02_silver.ipynb      # Etapa 2: schema explícito x inferência, Silver, validação, joins, partição, explain
 │   ├── 03_gold.ipynb        # Etapa 3: esquema estrela, chaves, medidas, catálogo, agregadas e as 10 consultas
 │   ├── 04_supabase_mongodb.ipynb  # Etapa 4: recorte, Supabase, MongoDB Atlas, validação e comparação dos modelos
-│   └── 05_benchmarks.ipynb  # Etapa 5: plano, protocolo e resultados dos testes de desempenho
+│   ├── 05_benchmarks.ipynb  # Etapa 5: plano, protocolo e resultados dos testes de desempenho
+│   └── 06_visualizacoes.ipynb  # Etapa 6: 7 visualizações analíticas e 5 de desempenho
 ├── reports/                 # gráficos (figures/) e tabelas (tables/) gerados pelos notebooks
 ├── logs/                    # logs de ingestão e log de decisões da Silver (silver_log.csv)
 └── .env.example             # modelo das credenciais do Supabase e do MongoDB Atlas (sem credenciais reais)
@@ -109,6 +117,10 @@ docker compose exec jupyter jupyter nbconvert --to notebook --execute --inplace 
 docker compose exec jupyter jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 notebooks/03_gold.ipynb
 docker compose exec jupyter jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 notebooks/04_supabase_mongodb.ipynb
 docker compose exec jupyter jupyter nbconvert --to notebook --execute --inplace notebooks/05_benchmarks.ipynb
+docker compose exec jupyter jupyter nbconvert --to notebook --execute --inplace notebooks/06_visualizacoes.ipynb
+
+# 8. Painel (precisa de .streamlit/secrets.toml, copiado de .streamlit/secrets.toml.example): http://localhost:8501
+docker compose exec jupyter streamlit run app/streamlit_app.py --server.port 8501 --server.address 0.0.0.0
 
 # Parar (os dados do HDFS ficam nos volumes do Docker) ou apagar tudo, inclusive o HDFS
 docker compose stop
@@ -126,6 +138,7 @@ As credenciais do Supabase e do MongoDB Atlas ficam em `.env` (copie de `.env.ex
 | YARN ResourceManager | http://localhost:8088 |
 | Spark History Server | http://localhost:18080 |
 | Spark UI (aplicação ativa) | http://localhost:4040 |
+| Painel Streamlit (quando rodando) | http://localhost:8501 |
 
 ### Configuração do cluster
 
@@ -202,3 +215,45 @@ Doze experimentos, cada configuração executada 6 vezes (a primeira, fria, à p
 | E5: Silver contra Gold | Silver mais rápida em 4 de 5 consultas no Spark (colunar); Gold 2 vezes mais rápida na consulta que junta municípios |
 | E6, E7, E8 | Partição e ordenação: 33 a 38 vezes menos bytes lidos; cache sem ganho; broadcast 4,3 vezes mais rápido |
 | E9 a E12: Spark SQL, Supabase e MongoDB | Latência de 224 ms (Supabase) e 20 ms (Atlas); PostgreSQL o mais rápido no servidor; MongoDB o mais rápido no cliente nas consultas seletivas; as 13 consultas dão o mesmo resultado nas três |
+
+## Visualizações e painel (Etapa 6)
+
+O notebook 06 tem **7 visualizações analíticas**, todas a partir da Gold:
+- série mensal de 2010 a 2023;
+- **mapa coroplético** da taxa padronizada por UF;
+- mapa de calor do P-score por UF e ano;
+- mortalidade materna e infantil (SIM com SINASC);
+- excesso por idade e sexo;
+- desigualdade por raça/cor e escolaridade;
+- uma **visualização interativa** em Plotly (`reports/figures/p2_06_a7_interativo.html`).
+
+E **5 visualizações de desempenho**:
+- tempo por tecnologia e volume, em escala log;
+- speedup;
+- tamanho por formato;
+- Silver contra Gold;
+- Spark SQL contra Supabase e MongoDB.
+
+Os títulos trazem a conclusão, calculada a partir dos dados; os eixos têm unidade e há fonte no rodapé. A paleta é validada para daltonismo, e cada tecnologia tem sempre a mesma cor.
+
+O **painel** (`app/streamlit_app.py`) atende aos seis requisitos do enunciado:
+
+| Requisito | Como foi feito |
+|---|---|
+| Duas fontes com seletor | Supabase (PostgreSQL) ou MongoDB Atlas na barra lateral; os números são iguais nas duas (conferido com o `AppTest` do Streamlit) |
+| 3 filtros aplicados no banco | Período, UF ou região e grupo de causa, enviados como parâmetros do SQL ou estágio `$match` do pipeline |
+| 3 abas | Visão geral (`st.metric` e série mensal), Análises (mapa, excesso por ano e por idade, principais causas na fato com `$lookup`) e Desempenho (gráficos de `benchmarks/resultados.csv` e as consultas da sessão) |
+| Tempo e fonte de cada consulta | Legenda sob cada gráfico, indicando se o resultado veio do banco ou do cache |
+| Cache | `st.cache_data(ttl=600)` nas consultas e `st.cache_resource` nas conexões |
+| Credenciais | `st.secrets` (`.streamlit/secrets.toml`, no `.gitignore`), só com os usuários somente leitura |
+
+**Publicação no Streamlit Community Cloud:**
+1. No MongoDB Atlas, em *Network Access*, libere o acesso de qualquer IP (`0.0.0.0/0`). Os servidores do Community Cloud não têm IP fixo; o painel usa só o usuário de leitura.
+2. Em https://share.streamlit.io, entre com o GitHub e use *Create app*: repositório `mortalidade-covid-bigdata-Final`, branch `main`, arquivo `app/streamlit_app.py`.
+3. Em *Advanced settings*, escolha o Python 3.11 e cole em *Secrets* o conteúdo do `.streamlit/secrets.toml`, com os usuários de leitura.
+
+**Reserva para a demonstração ao vivo (Ngrok):**
+1. Rode o painel no contêiner (comando 8 acima).
+2. No Windows, com o Ngrok instalado e autenticado, rode `ngrok http 8501` e use o link que ele mostrar.
+
+O Supabase gratuito pausa depois de 7 dias sem uso. Abra o painel na véspera da apresentação.

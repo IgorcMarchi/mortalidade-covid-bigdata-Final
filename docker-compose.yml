@@ -105,6 +105,7 @@ services:
       - "127.0.0.1:8888:8888"
       - "127.0.0.1:4040:4040"
       - "127.0.0.1:4041:4041"
+      - "127.0.0.1:8501:8501"   # painel Streamlit (streamlit run app/streamlit_app.py)
     volumes:
       - .:/projeto
       # Hive Metastore embutido (Derby) do catálogo da Gold. Fica num volume próprio porque o

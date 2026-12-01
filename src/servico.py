@@ -44,7 +44,7 @@ def ler_gold(tabela: str, filtro=None, colunas: list[str] | None = None) -> pa.T
     particao = "hive" if tabela == "fato_obito" else None
     d = ds.dataset(f"{GOLD_HDFS}/{tabela}", filesystem=hdfs(), format="parquet", partitioning=particao)
     t = d.to_table(filter=filtro, columns=colunas)
-    if tabela == "fato_obito":   # a coluna de partição volta como int32: devolve ao tipo da Gold
+    if tabela == "fato_obito" and "ano" in t.column_names:   # a partição volta como int32: devolve ao tipo da Gold
         t = t.set_column(t.schema.get_field_index("ano"), "ano", pc.cast(t["ano"], pa.int16()))
     return t
 
