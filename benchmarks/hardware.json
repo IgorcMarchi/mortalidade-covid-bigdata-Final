@@ -1,0 +1,29 @@
+{
+  "data": "2026-12-01T14:19:32",
+  "maquina": "Intel Core i7-12700 (12 núcleos, 20 threads), 16 GB de RAM, Windows 11 com WSL2",
+  "wsl": "12 GB de memória, 16 processadores, 8 GB de swap (.wslconfig)",
+  "nucleos_visiveis_no_conteiner": 16,
+  "memoria_total_gb_no_conteiner": 11.7,
+  "sistema": "Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+  "python": "3.11.18",
+  "versoes": {
+    "pyspark": "3.5.9",
+    "pandas": "2.2.3",
+    "duckdb": "1.1.3",
+    "polars": "1.12.0",
+    "pyarrow": "18.1.0",
+    "psycopg": "3.2.3",
+    "pymongo": "4.10.1"
+  },
+  "cluster": "YARN com 2 NodeManagers (3,5 GB e 6 núcleos cada), HDFS com replicação 2; Spark 3.5.9, Hadoop 3.4.2, Java 11",
+  "spark_cluster_padrao": "3 executores x (2 núcleos, 1 GB), driver de 2 GB no contêiner jupyter (modo cliente)",
+  "spark_local": "local[6], driver de 4 GB, lendo a cópia local da Silver",
+  "nucleos_ferramentas_locais": "6 (DuckDB, Polars, Arrow e Spark local); pandas é de um núcleo",
+  "limite_memoria_local_mb": 6144,
+  "limite_tempo_s": 1800,
+  "regioes": {
+    "supabase": "us-west-2",
+    "mongodb": "sa-east-1"
+  },
+  "cache_do_sistema": "o cache de páginas do sistema operacional não pode ser limpo dentro do Docker sem modo privilegiado; por isso a primeira execução (fria) é analisada à parte e as 5 seguintes são medidas com os arquivos em cache"
+}

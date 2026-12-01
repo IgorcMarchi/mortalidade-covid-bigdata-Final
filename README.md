@@ -6,7 +6,7 @@ Nesta parte, a base é ampliada e levada para um cluster Hadoop (HDFS + YARN) co
 
 **Pergunta central:** para esta base e estas consultas, quando vale a pena usar processamento distribuído, e qual modelo de armazenamento, relacional ou de documentos, serve melhor ao consumo analítico?
 
-> **Situação atual:** Etapas 1 (ambiente e ingestão na Bronze), 2 (processamento com Spark e camada Silver), 3 (data warehouse na camada Gold) e 4 (Supabase e MongoDB Atlas) concluídas. As próximas são os testes de desempenho, as visualizações e o painel, e o relatório.
+> **Situação atual:** Etapas 1 (ambiente e ingestão na Bronze), 2 (processamento com Spark e camada Silver), 3 (data warehouse na camada Gold), 4 (Supabase e MongoDB Atlas) e 5 (testes de desempenho) concluídas. As próximas são as visualizações e o painel em Streamlit, e o relatório.
 
 ## Base de dados
 
@@ -49,6 +49,15 @@ Total na Bronze: **58.542.533 linhas** (o enunciado exige no mínimo 50 milhões
 ├── mongodb/
 │   ├── carga.py             # modelo de documentos, carga com insert_many, validador e índices
 │   └── pipelines.py         # as 10 consultas como pipelines de agregação
+├── benchmarks/
+│   ├── executar.py          # os 12 experimentos (E1 a E12), com o protocolo do enunciado
+│   ├── comum.py             # resultados.csv, vigia de memória e tempo, métricas do Spark
+│   ├── tarefas.py           # tarefas T1 e T2 em pandas, Polars, DuckDB e Spark
+│   ├── processo_local.py    # uma execução local num processo novo
+│   ├── consultas_silver.sql # as consultas da fato reescritas sobre a Silver (E5)
+│   ├── consultas_painel.py  # consultas seletivas do painel nas três tecnologias (E12)
+│   ├── hardware.json        # configuração de hardware e software dos testes
+│   └── resultados.csv       # uma linha por execução
 ├── src/                     # módulos da Parte 1 (configuração, coleta, DBF, IBGE, gráficos), servico.py (recorte e conexões)
 │                            # e consultas.py (as 10 consultas nas três tecnologias e a comparação dos resultados)
 ├── referencias_parte1/      # tabelas da Parte 1 usadas nas validações (contagens, log de limpeza, excesso e taxas)
@@ -56,7 +65,8 @@ Total na Bronze: **58.542.533 linhas** (o enunciado exige no mínimo 50 milhões
 │   ├── 01_ingestao.ipynb    # Etapa 1: ambiente, ingestão, volume, fsck e contas em nuvem
 │   ├── 02_silver.ipynb      # Etapa 2: schema explícito x inferência, Silver, validação, joins, partição, explain
 │   ├── 03_gold.ipynb        # Etapa 3: esquema estrela, chaves, medidas, catálogo, agregadas e as 10 consultas
-│   └── 04_supabase_mongodb.ipynb  # Etapa 4: recorte, Supabase, MongoDB Atlas, validação e comparação dos modelos
+│   ├── 04_supabase_mongodb.ipynb  # Etapa 4: recorte, Supabase, MongoDB Atlas, validação e comparação dos modelos
+│   └── 05_benchmarks.ipynb  # Etapa 5: plano, protocolo e resultados dos testes de desempenho
 ├── reports/                 # gráficos (figures/) e tabelas (tables/) gerados pelos notebooks
 ├── logs/                    # logs de ingestão e log de decisões da Silver (silver_log.csv)
 └── .env.example             # modelo das credenciais do Supabase e do MongoDB Atlas (sem credenciais reais)
@@ -90,11 +100,15 @@ docker compose exec jupyter spark-submit spark/gold.py
 docker compose exec jupyter python supabase/carga.py
 docker compose exec jupyter python mongodb/carga.py
 
-# 6. Notebooks: abrir http://localhost:8888 ou executar pela linha de comando
+# 6. Testes de desempenho (cerca de 45 minutos; grava benchmarks/resultados.csv)
+docker compose exec jupyter python benchmarks/executar.py --refazer --reescrever-dados
+
+# 7. Notebooks: abrir http://localhost:8888 ou executar pela linha de comando
 docker compose exec jupyter jupyter nbconvert --to notebook --execute --inplace notebooks/01_ingestao.ipynb
 docker compose exec jupyter jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 notebooks/02_silver.ipynb
 docker compose exec jupyter jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 notebooks/03_gold.ipynb
 docker compose exec jupyter jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 notebooks/04_supabase_mongodb.ipynb
+docker compose exec jupyter jupyter nbconvert --to notebook --execute --inplace notebooks/05_benchmarks.ipynb
 
 # Parar (os dados do HDFS ficam nos volumes do Docker) ou apagar tudo, inclusive o HDFS
 docker compose stop
@@ -175,3 +189,16 @@ Os planos gratuitos não comportam a fato inteira (meta de cerca de 400 MB por s
 | Consultas | as 10 em `supabase/consultas.sql`, com `EXPLAIN ANALYZE` | as 10 em `mongodb/pipelines.py`, com `explain()` |
 
 As 10 consultas dão **os mesmos números** no Spark SQL (com o mesmo recorte), no Supabase e no MongoDB Atlas (`reports/tables/p2_validacao_tres_tecnologias.csv`). A comparação dos três modelos está em `reports/tables/p2_comparacao_modelos.csv` e na seção 5 do notebook 04.
+
+## Testes de desempenho (Etapa 5)
+
+Doze experimentos, cada configuração executada 6 vezes (a primeira, fria, à parte; mediana e desvio das outras 5), com memória, CPU, tarefas, shuffle, bytes lidos, latência de rede e tempo no servidor. Ferramentas de nó único com vigia de 6 GB e 30 minutos; falhas registradas como resultado. Tudo em `benchmarks/resultados.csv` (734 execuções) e no notebook 05.
+
+| Experimento | Principal resultado |
+|---|---|
+| E1 e E2: volume (pandas, Polars, DuckDB, Spark local e no cluster) | Nenhuma falha; mesmo resultado nas cinco. Base inteira: DuckDB 0,15 s (T1) e 1,4 s (T2); Spark no cluster cerca de 1 s e 4 s, com custo fixo de cerca de 0,8 s |
+| E3: executores | Speedup de 2,2 com 3 executores na tarefa pesada; a tarefa leve não escala (custo fixo) |
+| E4: formatos | Parquet zstd 13 vezes menor que o CSV e 38 vezes menor que o JSON, e 25 vezes mais rápido de ler que o CSV |
+| E5: Silver contra Gold | Silver mais rápida em 4 de 5 consultas no Spark (colunar); Gold 2 vezes mais rápida na consulta que junta municípios |
+| E6, E7, E8 | Partição e ordenação: 33 a 38 vezes menos bytes lidos; cache sem ganho; broadcast 4,3 vezes mais rápido |
+| E9 a E12: Spark SQL, Supabase e MongoDB | Latência de 224 ms (Supabase) e 20 ms (Atlas); PostgreSQL o mais rápido no servidor; MongoDB o mais rápido no cliente nas consultas seletivas; as 13 consultas dão o mesmo resultado nas três |

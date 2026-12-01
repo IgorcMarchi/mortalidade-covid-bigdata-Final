@@ -24,21 +24,24 @@ ARQ_POSTGRES = RAIZ / "supabase" / "consultas.sql"
 # que muda com a collation de cada banco)
 CHAVES = {"C1": ["ano"], "C2": ["ano"], "C3": ["ano"], "C4": ["uf"], "C5": ["faixa_etaria_ampla"],
           "C6": ["regiao"], "C7": ["ano_mes"], "C8": ["ano", "regiao"], "C9": ["periodo", "local_ocorrencia"],
-          "C10": ["dimensao", "categoria"]}
+          "C10": ["dimensao", "categoria"],
+          # consultas do painel (benchmarks/consultas_painel.py)
+          "P1": ["ano", "mes"], "P2": ["ano", "mes"], "P3": ["uf"]}
 ARREDONDADAS_INTEIRO = {"esperado", "excesso", "esperado_2023", "media_movel_12m"}
 # Consultas que leem a fato (no Supabase e no MongoDB ela tem só o recorte)
 NA_FATO = ["C2", "C3", "C7", "C9", "C10"]
 
 
-def ler(arquivo: Path) -> dict[str, dict]:
-    """Separa o arquivo em blocos '-- Cn | título | origem' e devolve {Cn: {titulo, origem, sql}}."""
+def ler(arquivo: Path, todas: bool = True) -> dict[str, dict]:
+    """Separa o arquivo em blocos '-- Cn | título | origem' e devolve {Cn: {titulo, origem, sql}}.
+    todas=False aceita um subconjunto das 10 (por exemplo, benchmarks/consultas_silver.sql)."""
     texto = arquivo.read_text(encoding="utf-8")
     consultas = {}
     for bloco in re.split(r"\n(?=-- C\d+ \|)", texto)[1:]:
         cab, corpo = bloco.split("\n", 1)
         num, titulo, origem = [p.strip() for p in cab[3:].split("|")]
         consultas[num] = {"titulo": titulo, "origem": origem, "sql": corpo.strip().rstrip(";")}
-    assert list(consultas) == [f"C{i}" for i in range(1, 11)], arquivo
+    assert not todas or list(consultas) == [f"C{i}" for i in range(1, 11)], arquivo
     return consultas
 
 
