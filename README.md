@@ -4,6 +4,8 @@ Continuação (Parte 2) do projeto [mortalidade-covid-brasil](https://github.com
 
 Nesta parte, a base é ampliada e levada para um cluster Hadoop (HDFS + YARN) com Spark em Docker Compose, organizada nas camadas Bronze, Silver e Gold no HDFS, modelada como data warehouse, publicada no Supabase (PostgreSQL) e no MongoDB Atlas e consumida por um painel em Streamlit. Por fim, as tecnologias das duas partes são comparadas em testes de desempenho.
 
+**Painel publicado (Streamlit Community Cloud):** https://mortalidade-covid-bigdata-final-2xhxtaute3kfen45wiy5yy.streamlit.app
+
 **Pergunta central:** para esta base e estas consultas, quando vale a pena usar processamento distribuído, e qual modelo de armazenamento, relacional ou de documentos, serve melhor ao consumo analítico?
 
 > **Situação atual:** Etapas 1 (ambiente e ingestão na Bronze), 2 (processamento com Spark e camada Silver), 3 (data warehouse na camada Gold), 4 (Supabase e MongoDB Atlas), 5 (testes de desempenho) e 6 (visualizações e painel em Streamlit) concluídas. Falta o relatório com a apresentação.
@@ -246,6 +248,8 @@ O **painel** (`app/streamlit_app.py`) atende aos seis requisitos do enunciado:
 | Tempo e fonte de cada consulta | Legenda sob cada gráfico, indicando se o resultado veio do banco ou do cache |
 | Cache | `st.cache_data(ttl=600)` nas consultas e `st.cache_resource` nas conexões |
 | Credenciais | `st.secrets` (`.streamlit/secrets.toml`, no `.gitignore`), só com os usuários somente leitura |
+
+**Painel publicado:** https://mortalidade-covid-bigdata-final-2xhxtaute3kfen45wiy5yy.streamlit.app
 
 **Publicação no Streamlit Community Cloud:**
 1. No MongoDB Atlas, em *Network Access*, libere o acesso de qualquer IP (`0.0.0.0/0`). Os servidores do Community Cloud não têm IP fixo; o painel usa só o usuário de leitura.
