@@ -8,7 +8,7 @@ Nesta parte, a base é ampliada e levada para um cluster Hadoop (HDFS + YARN) co
 
 **Pergunta central:** para esta base e estas consultas, quando vale a pena usar processamento distribuído, e qual modelo de armazenamento, relacional ou de documentos, serve melhor ao consumo analítico?
 
-> **Situação atual:** Etapas 1 (ambiente e ingestão na Bronze), 2 (processamento com Spark e camada Silver), 3 (data warehouse na camada Gold), 4 (Supabase e MongoDB Atlas), 5 (testes de desempenho) e 6 (visualizações e painel em Streamlit) concluídas. Falta o relatório com a apresentação.
+> **Situação atual:** Etapas 1 (ambiente e ingestão na Bronze), 2 (processamento com Spark e camada Silver), 3 (data warehouse na camada Gold), 4 (Supabase e MongoDB Atlas), 5 (testes de desempenho) e 6 (visualizações e painel em Streamlit) concluídas, com o relatório integrado das Partes 1 e 2 (`Relatorio_Partes_1_e_2_Mortalidade_COVID_Igor_Marchi`).
 
 ## Base de dados
 
@@ -71,6 +71,7 @@ Total na Bronze: **58.542.533 linhas** (o enunciado exige no mínimo 50 milhões
 │                            # e consultas.py (as 10 consultas nas três tecnologias e a comparação dos resultados)
 ├── referencias_parte1/      # tabelas da Parte 1 usadas nas validações (contagens, log de limpeza, excesso e taxas)
 ├── notebooks/
+│   ├── 00_parte1_revisada.ipynb  # Parte 1 revisada: as 6 perguntas refeitas com a Gold da Parte 2
 │   ├── 01_ingestao.ipynb    # Etapa 1: ambiente, ingestão, volume, fsck e contas em nuvem
 │   ├── 02_silver.ipynb      # Etapa 2: schema explícito x inferência, Silver, validação, joins, partição, explain
 │   ├── 03_gold.ipynb        # Etapa 3: esquema estrela, chaves, medidas, catálogo, agregadas e as 10 consultas
@@ -114,6 +115,7 @@ docker compose exec jupyter python mongodb/carga.py
 docker compose exec jupyter python benchmarks/executar.py --refazer --reescrever-dados
 
 # 7. Notebooks: abrir http://localhost:8888 ou executar pela linha de comando
+docker compose exec jupyter jupyter nbconvert --to notebook --execute --inplace notebooks/00_parte1_revisada.ipynb
 docker compose exec jupyter jupyter nbconvert --to notebook --execute --inplace notebooks/01_ingestao.ipynb
 docker compose exec jupyter jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 notebooks/02_silver.ipynb
 docker compose exec jupyter jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 notebooks/03_gold.ipynb
@@ -261,3 +263,11 @@ O **painel** (`app/streamlit_app.py`) atende aos seis requisitos do enunciado:
 2. No Windows, com o Ngrok instalado e autenticado, rode `ngrok http 8501` e use o link que ele mostrar.
 
 O Supabase gratuito pausa depois de 7 dias sem uso. Abra o painel na véspera da apresentação.
+
+## Relatório e Parte 1 revisada
+
+- **Relatório integrado das Partes 1 e 2:** `Relatorio_Partes_1_e_2_Mortalidade_COVID_Igor_Marchi` (Word e PDF), com as 11 seções pedidas pelo enunciado em 13 páginas, mais os anexos.
+- **Parte 1 revisada:** `notebooks/00_parte1_revisada.ipynb` refaz as 6 perguntas da Parte 1 com a Gold da Parte 2. Confirmam-se o ano com mais óbitos (2021), a participação da COVID e a faixa de 40 a 59 anos como a mais afetada. Com a linha de base com tendência:
+  - o excesso de 2020 a 2022 sobe de 16,1% para 17,2%;
+  - o Norte passa o Centro-Oeste como região mais atingida;
+  - 2023 passa de 1,2% abaixo para 1,3% acima do esperado.
