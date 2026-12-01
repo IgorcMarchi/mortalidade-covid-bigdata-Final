@@ -217,8 +217,17 @@ with aba_analises:
         st.session_state.setdefault("tempos", []).append({"consulta": "principais causas (fato)", "fonte": NOME_FONTE,
                                                           "tempo_s": round(segundos, 3), "cache": "sim" if time.time() - quando > 1 else "não",
                                                           "linhas": len(df), "hora": time.strftime("%H:%M:%S")})
-        st.dataframe(df.rename(columns={"cid": "CID-10", "descricao": "Descrição", "obitos": "Óbitos"}),
-                     hide_index=True, use_container_width=True)
+        tabela = pd.DataFrame({
+            "Posição": range(1, len(df) + 1),
+            "CID-10": df["cid"].str[:3] + np.where(df["cid"].str.len() > 3, "." + df["cid"].str[3:], ""),
+            "Categoria": df["categoria_descricao"],
+            "Subcategoria (como na tabela do DATASUS)": df["descricao"],
+            "Óbitos": [fmt(v) for v in df["obitos"]],
+        })
+        st.dataframe(tabela, hide_index=True, use_container_width=True)
+        st.caption("Ordenadas pelo número de óbitos (a posição 1 é a mais frequente). As descrições da subcategoria vêm "
+                   "abreviadas da tabela CID-10 do DATASUS; a categoria completa o sentido (por exemplo, E14.9: diabetes "
+                   "mellitus não especificado, sem complicações).")
     else:
         st.info("A fato carregada nos bancos é um recorte: só o Amazonas e Sergipe. Inclua AM ou SE nos filtros para ver as causas.")
     st.caption(RODAPE)

@@ -65,12 +65,12 @@ SQL = {
         FROM dw.agg_taxa_padronizada
         WHERE nivel = 'UF' AND ano = %(fim)s""",
     "causas_recorte": """
-        SELECT c.cid, c.descricao, SUM(f.qtd_obitos) AS obitos
+        SELECT c.cid, c.categoria_descricao, c.descricao, SUM(f.qtd_obitos) AS obitos
         FROM dw.fato_obito f
         JOIN dw.dim_local l ON l.sk_local = f.sk_local_residencia
         JOIN dw.dim_causa c ON c.sk_causa = f.sk_causa
         WHERE f.ano BETWEEN %(ini)s AND %(fim)s AND l.uf = ANY(%(ufs)s) AND c.grupo_causa = ANY(%(grupos)s)
-        GROUP BY c.cid, c.descricao ORDER BY obitos DESC, c.cid LIMIT 10""",
+        GROUP BY c.cid, c.categoria_descricao, c.descricao ORDER BY obitos DESC, c.cid LIMIT 10""",
 }
 
 
@@ -137,7 +137,8 @@ def _pipelines(nome: str, p: dict) -> tuple[str, list]:
             {"$sort": {"obitos": -1, "_id": 1}}, {"$limit": 10},
             # a descrição não está no documento do óbito: fica referenciada na coleção dim_causa
             {"$lookup": {"from": "dim_causa", "localField": "_id", "foreignField": "cid", "as": "c"}},
-            {"$project": {"_id": 0, "cid": "$_id", "descricao": {"$first": "$c.descricao"}, "obitos": 1}}]
+            {"$project": {"_id": 0, "cid": "$_id", "categoria_descricao": {"$first": "$c.categoria_descricao"},
+                          "descricao": {"$first": "$c.descricao"}, "obitos": 1}}]
     raise KeyError(nome)
 
 
@@ -145,7 +146,7 @@ COLUNAS = {"mensal": ["ano", "mes", "obitos", "obitos_covid", "soma_idade", "obi
            "por_grupo": ["grupo_causa", "obitos"], "excesso_anual": ["ano", "observado", "esperado", "var_esperado"],
            "excesso_faixa": ["faixa_etaria_ampla", "sexo", "observado", "esperado"],
            "mapa_pscore": ["uf", "observado", "esperado"], "mapa_taxa": ["uf", "taxa_padronizada_100k"],
-           "causas_recorte": ["cid", "descricao", "obitos"]}
+           "causas_recorte": ["cid", "categoria_descricao", "descricao", "obitos"]}
 
 
 def consultar_mongo(db, nome: str, p: dict) -> pd.DataFrame:
